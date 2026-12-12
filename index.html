@@ -1,0 +1,1752 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f3cf0">
+<title>Mobile Hub — Phone Store</title>
+<style>
+:root{
+ --bg:#f8fafc;--card:#ffffff;--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;
+ --brand:#0f3cf0;--hero-bg:#0f3cf0;--hero-bg2:#0926a8;--ok:#15803d;--warn:#b45309;--bad:#b91c1c;--soft:#eff6ff;
+ --shadow:0 4px 18px rgba(15,23,42,.06);--rad:14px
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+button{touch-action:manipulation}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.45;overflow-x:hidden}
+#stageClip{width:100%;overflow:hidden}
+#pageStage{width:100%;transform-origin:top left;padding-bottom:64px}
+.container{max-width:1020px;margin:0 auto;padding:0 22px}
+
+/* TOP DESKTOP NAVBAR */
+.topbar{background:#fff;border-bottom:1px solid var(--line)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:66px;gap:14px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand-ico{width:38px;height:38px;border-radius:10px;background:var(--hero-bg);color:#fff;display:grid;place-items:center;font-size:19px;font-weight:800;flex-shrink:0}
+.brand h1{margin:0;font-size:18px;font-weight:800;letter-spacing:-.2px;white-space:nowrap}
+.brand p{margin:0;font-size:11.5px;color:var(--muted);white-space:nowrap}
+.nav-links{display:flex;align-items:center;gap:20px}
+.nav-link{background:none;border:0;font-size:13px;font-weight:700;color:var(--ink);cursor:pointer;text-transform:uppercase;letter-spacing:.4px;padding:6px 2px;white-space:nowrap}
+.nav-link:hover{color:var(--brand)}
+.hdr-acts{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.cta-pill{border:0;background:var(--brand);color:#fff;border-radius:8px;padding:10px 15px;font-size:12.5px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-transform:uppercase;letter-spacing:.3px;white-space:nowrap}
+.hdr-btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:8px 12px;font-size:12.5px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.gear-btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;width:38px;height:38px;font-size:17px;cursor:pointer;display:grid;place-items:center}
+.menu-three-btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;width:38px;height:38px;font-size:18px;font-weight:800;cursor:pointer;display:grid;place-items:center}
+.menu-three-btn:hover{background:#eef2ff;border-color:var(--brand);color:var(--brand)}
+.lang-pills-cust{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}
+.sup-box{background:var(--soft);border:1px solid #c7d2fe;border-radius:10px;padding:12px;font-size:13.5px;font-weight:700;color:var(--ink);line-height:1.5}
+
+/* HERO SECTION */
+.hero{
+ background:
+  repeating-linear-gradient(90deg,rgba(255,255,255,.06) 0,rgba(255,255,255,.06) 1px,transparent 1px,transparent 110px),
+  linear-gradient(135deg,var(--hero-bg),var(--hero-bg2));
+ color:#fff;padding:40px 0 44px;position:relative;overflow:hidden
+}
+.hero.green{--hero-bg:#065f46;--hero-bg2:#044e3a}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:34px;align-items:center}
+.hero-eye{font-size:11.5px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:rgba(255,255,255,.82);margin-bottom:10px}
+.hero-title{margin:0 0 12px;font-size:36px;font-weight:900;line-height:1.14;letter-spacing:-.5px}
+.hero-sub{margin:0 0 22px;font-size:15px;color:rgba(255,255,255,.86);max-width:460px;line-height:1.55}
+.hero-btns{display:flex;gap:12px;align-items:center}
+.hbtn-dark{background:#0f172a;color:#fff;border:0;border-radius:8px;padding:12px 20px;font-size:12.5px;font-weight:800;cursor:pointer;text-transform:uppercase;letter-spacing:.4px}
+.hbtn-light{background:#fff;color:#0f172a;border:0;border-radius:8px;padding:12px 20px;font-size:12.5px;font-weight:800;cursor:pointer;text-transform:uppercase;letter-spacing:.4px}
+.hero-media{
+ background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);
+ border-radius:18px;padding:14px;display:flex;align-items:center;justify-content:center;
+ min-height:260px;max-height:300px;overflow:hidden
+}
+.hero-media img{width:100%;height:250px;object-fit:contain;border-radius:12px;display:block}
+.hero-ph{text-align:center;color:rgba(255,255,255,.85);padding:20px}
+.hero-ph .big-ico{font-size:64px;display:block;margin-bottom:8px}
+
+/* SECTION, SEARCH TOOLBAR & DESKTOP PRODUCT GRID */
+.sec-head{text-align:center;padding:32px 0 16px}
+.sec-eye{font-size:11.5px;font-weight:800;letter-spacing:1.1px;text-transform:uppercase;color:var(--brand);margin-bottom:6px}
+.sec-title{margin:0;font-size:28px;font-weight:900;color:var(--ink)}
+.offer-strip{background:#eff6ff;border:1px solid #bfdbfe;color:#1e3a8a;padding:11px 16px;border-radius:10px;margin-bottom:16px;font-size:13.5px;font-weight:700;text-align:center}
+.tool-bar{display:grid;grid-template-columns:1fr auto auto;gap:10px;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:20px;box-shadow:var(--shadow);align-items:center}
+.tool-bar input{margin:0;border:1.5px solid var(--line);background:var(--bg);padding:10px 14px;border-radius:9px;font-size:14px}
+.tbtn-find{border:0;background:var(--brand);color:#fff;border-radius:9px;padding:11px 18px;font-size:13.5px;font-weight:800;cursor:pointer;white-space:nowrap}
+.tbtn-back{border:1.5px solid var(--line);background:#f1f5f9;color:var(--ink);border-radius:9px;padding:10px 16px;font-size:13.5px;font-weight:800;cursor:pointer;white-space:nowrap}
+.prod-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:28px}
+.prod{background:var(--card);border:1.5px solid var(--line);border-radius:var(--rad);padding:18px;box-shadow:var(--shadow);display:flex;flex-direction:column;justify-content:space-between;transition:border-color .15s}
+.prod.top-hit{border-color:var(--brand);box-shadow:0 6px 22px rgba(15,60,240,.14)}
+.prod:hover{border-color:var(--brand)}
+.prod-img{width:100%;height:175px;object-fit:contain;border-radius:10px;background:#f1f5f9;margin-bottom:12px;display:block;border:1px solid var(--line)}
+.prod-ico{width:46px;height:46px;border-radius:10px;background:var(--soft);color:var(--brand);display:grid;place-items:center;font-size:22px;margin-bottom:10px}
+.prod-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.prod h3{margin:0;font-size:16px;font-weight:800;line-height:1.3}
+.tag{background:#dcfce7;color:#15803d;font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.price{font-size:20px;font-weight:900;color:var(--brand);margin:8px 0 6px}
+.desc{font-size:13px;color:var(--muted);margin:0 0 10px}
+.stars{font-size:12.5px;color:#d97706;font-weight:700;margin-bottom:10px}
+
+/* SUBVIEWS */
+.sub-wrap{max-width:640px;margin:28px auto;padding:0 16px}
+.btn{width:100%;border:0;border-radius:10px;padding:12px;font-size:14.5px;font-weight:700;cursor:pointer;background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center;gap:6px;margin-top:8px}
+.btn.ok{background:var(--ok)}.btn.warn{background:var(--warn)}.btn.bad{background:var(--bad)}.btn.alt{background:var(--bg);color:var(--ink);border:1.5px solid var(--line)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:20px;box-shadow:var(--shadow);margin-bottom:16px}
+.card h2{margin:0 0 12px;font-size:18px}
+label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin:10px 0 4px}
+input,select,textarea{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-size:14px;font-weight:600;outline:none;font-family:inherit}
+input:focus,textarea:focus{border-color:var(--brand)}
+.img-pick{display:flex;align-items:center;gap:10px;border:1.5px dashed var(--brand);border-radius:12px;padding:10px;background:var(--soft);cursor:pointer;margin-top:4px}
+.img-pick input[type=file]{display:none}
+.img-prev-wrap{display:none;margin-top:8px}
+.img-prev-wrap.on{display:block}
+.img-prev{width:100%;max-height:170px;object-fit:contain;border-radius:10px;border:1px solid var(--line);background:#f1f5f9}
+.view{display:none}.view.on{display:block}
+.err{display:none;margin-top:8px;padding:9px;border-radius:9px;background:#fef2f2;color:#b91c1c;font-size:12.5px;font-weight:700}
+.err.on{display:block}
+.toast{display:none;margin-top:10px;padding:10px;border-radius:10px;background:#ecfdf5;color:#15803d;font-size:13px;font-weight:700;text-align:center}
+.toast.on{display:block}
+.ord{border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:10px;background:var(--bg)}
+.st-pill{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:800}
+.st-rev{background:#fef3c7;color:#b45309}.st-acc{background:#dcfce7;color:#15803d}.st-rej{background:#fee2e2;color:#b91c1c}
+.rate-row{display:flex;gap:6px;margin-top:8px;align-items:center}
+.star-btn{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:5px 9px;font-size:14px;cursor:pointer}
+.star-btn.on{background:#fef3c7;border-color:#f59e0b}
+.hidden-badge{background:#fef3c7;color:#92400e;border:1px solid #fde68a;border-radius:10px;padding:9px 12px;font-size:12.5px;font-weight:700;margin-bottom:12px}
+.menu-list{display:flex;flex-direction:column;gap:8px}
+.menu-item{width:100%;text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:12px 14px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;font-size:14px;font-weight:700;color:var(--ink)}
+.menu-item span.sub{display:block;font-size:11.5px;font-weight:600;color:var(--muted);margin-top:2px}
+.sub-box{display:none;border:1px solid var(--line);border-radius:12px;padding:14px;background:#fff;margin-top:4px;margin-bottom:4px}
+.sub-box.on{display:block}
+.lang-pills{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}
+.lang-btn{border:1.5px solid var(--line);background:var(--bg);border-radius:9px;padding:9px 4px;font-size:13px;font-weight:700;cursor:pointer;text-align:center}
+.lang-btn.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.stat-box{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 6px;text-align:center}
+.stat-box b{display:block;font-size:18px;color:var(--brand)}
+.stat-box small{font-size:11.5px;color:var(--muted);font-weight:700}
+.mini-list{max-height:220px;overflow-y:auto;border-top:1px solid var(--line);padding-top:8px}
+.mini-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 4px;border-bottom:1px dashed var(--line);font-size:13px}
+.own-nav{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.own-nav button{border:1px solid var(--line);background:var(--card);padding:11px;border-radius:10px;font-weight:700;font-size:13.5px;cursor:pointer}
+.own-nav button.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.link-btn{background:none;border:0;color:var(--brand);font-size:12.5px;font-weight:700;cursor:pointer;padding:6px 0;text-decoration:underline}
+.thumb{width:46px;height:46px;border-radius:8px;object-fit:cover;border:1px solid var(--line);background:#f1f5f9;flex-shrink:0}
+.preview-bar{display:none;position:fixed;bottom:14px;left:50%;transform:translateX(-50%);background:#0f172a;color:#fff;padding:9px 16px;border-radius:999px;font-size:13px;font-weight:700;box-shadow:0 4px 18px rgba(0,0,0,.22);z-index:50;align-items:center;gap:12px;white-space:nowrap}
+.preview-bar.on{display:flex}
+.preview-bar button{background:var(--brand);color:#fff;border:0;border-radius:999px;padding:6px 13px;font-size:12.5px;font-weight:700;cursor:pointer}
+footer{text-align:center;margin-top:32px;font-size:12px;color:var(--muted)}
+
+/* OWNER ADMIN ANALYTICS DASHBOARD (WEBKITX STYLE) */
+.adm-shell{display:grid;grid-template-columns:236px 1fr;gap:16px;align-items:start;margin-top:16px}
+.adm-side{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 12px;box-shadow:var(--shadow)}
+.adm-prof{display:flex;align-items:center;gap:10px;padding:8px 8px 14px;border-bottom:1px solid var(--line);margin-bottom:10px}
+.adm-av{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#0f3cf0,#7c3aed);color:#fff;display:grid;place-items:center;font-weight:900;font-size:16px;flex-shrink:0}
+.adm-prof small{display:block;font-size:11px;color:var(--muted);font-weight:700}
+.adm-prof strong{display:block;font-size:13.5px;color:var(--ink);font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:148px}
+.adm-nav{display:flex;flex-direction:column;gap:4px}
+.adm-nav-btn{width:100%;text-align:left;border:0;background:transparent;border-radius:10px;padding:9px 10px;font-size:12.5px;font-weight:700;color:var(--muted);cursor:pointer;display:flex;align-items:center;gap:9px;transition:.15s}
+.adm-nav-btn:hover{background:#f1f5f9;color:var(--ink)}
+.adm-nav-btn.on{background:#eef2ff;color:var(--brand);font-weight:800}
+.adm-ico{width:24px;height:24px;border-radius:7px;display:grid;place-items:center;font-size:13px;flex-shrink:0}
+.adm-main{display:flex;flex-direction:column;gap:14px}
+.adm-top{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;box-shadow:var(--shadow)}
+.adm-live{display:inline-flex;align-items:center;gap:6px;background:#ecfdf5;color:#047857;border:1px solid #a7f3d0;padding:5px 11px;border-radius:999px;font-size:11.5px;font-weight:800}
+.adm-dot{width:7px;height:7px;border-radius:50%;background:#10b981;display:inline-block}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.kpi-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:var(--shadow);display:flex;flex-direction:column;justify-content:space-between}
+.kpi-val{font-size:21px;font-weight:900;color:var(--ink);margin-bottom:2px}
+.kpi-lbl{font-size:12px;font-weight:700;color:var(--muted);margin-bottom:8px}
+.kpi-sub{font-size:11px;color:var(--muted);margin-bottom:10px}
+.kpi-pill{display:inline-block;padding:5px 10px;border-radius:8px;font-size:11px;font-weight:800;color:#fff;text-align:center}
+.kpi-amber{background:#f59e0b}.kpi-purple{background:#7c3aed}.kpi-coral{background:#f43f5e}.kpi-pink{background:#ec4899}
+.adm-mid{display:grid;grid-template-columns:1.35fr .95fr;gap:14px;align-items:start}
+.adm-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow)}
+.adm-card-hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.adm-card-hd h3{margin:0;font-size:14.5px;font-weight:800;color:var(--ink)}
+.adm-badge-soft{background:#ccfbf1;color:#0f766e;font-size:11px;font-weight:800;padding:4px 9px;border-radius:7px}
+.bar-chart{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;height:146px;padding:10px 6px 4px;border-bottom:1px solid var(--line)}
+.bar-day{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+.bar-pair{display:flex;align-items:flex-end;gap:4px;height:112px}
+.bar-v{width:8px;border-radius:4px 4px 0 0;background:#475569;min-height:8px}
+.bar-s{width:8px;border-radius:4px 4px 0 0;background:#f43f5e;min-height:8px}
+.bar-lbl{font-size:10.5px;font-weight:700;color:var(--muted);text-transform:lowercase}
+.ring-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.ring-card{border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;background:#fafcff}
+.ring-card small{display:block;font-size:11.5px;color:var(--muted);font-weight:700}
+.ring-card b{display:block;font-size:20px;color:var(--ink);font-weight:900;margin-top:2px}
+.donut-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 0 12px}
+.sale-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px dashed var(--line)}
+.sale-l{display:flex;align-items:center;gap:9px;min-width:0}
+.sale-ico{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;font-weight:800;font-size:13px;color:#fff;flex-shrink:0}
+.sale-name{font-size:12.5px;font-weight:800;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:130px}
+.sale-sub{font-size:11px;color:var(--muted)}
+.adm-pane{display:none}.adm-pane.on{display:block}
+</style>
+</head>
+<body>
+<div id="stageClip">
+<div id="pageStage">
+
+<div class="topbar" id="homeTopAnchor">
+ <div class="container nav-inner">
+  <div class="brand">
+   <div class="brand-ico">📱</div>
+   <div><h1 id="shopTitle">Mobile Hub</h1><p id="shopTag"></p></div>
+  </div>
+  <nav class="nav-links">
+   <button class="nav-link" id="navHomeBtn" type="button">HOME</button>
+   <button class="nav-link" id="navProdBtn" type="button">PRODUCTS</button>
+   <button class="nav-link" id="navOrdBtn" type="button">MY ORDERS</button>
+  </nav>
+  <div class="hdr-acts">
+   <button class="cta-pill" id="myOrdBtn" type="button">📦 <span id="tMyOrders"></span> (<span id="ordCnt">0</span>)</button>
+   <button class="gear-btn" id="gearBtn" type="button" title="Owner Settings">⚙️</button>
+   <button class="menu-three-btn" id="custMenuBtn" type="button" title="Menu">☰</button>
+  </div>
+ </div>
+</div>
+
+<!-- CUSTOMER STORE VIEW -->
+<section class="view on" id="vStore">
+ <div class="hero" id="heroSection">
+  <div class="container hero-grid">
+   <div>
+    <div class="hero-eye" id="heroEyeDisp"></div>
+    <h2 class="hero-title" id="heroTitleDisp"></h2>
+    <p class="hero-sub" id="heroSubDisp"></p>
+    <div class="hero-btns">
+     <button class="hbtn-dark" id="heroShopBtn" type="button">+ SHOP PHONES</button>
+     <button class="hbtn-light" id="heroOrdBtn" type="button">📦 MY ORDERS</button>
+    </div>
+   </div>
+   <div class="hero-media" id="heroMediaBox"></div>
+  </div>
+ </div>
+
+ <div class="container" id="prodSecAnchor">
+  <div class="sec-head">
+   <div class="sec-eye" id="tSecEye">OUR COLLECTION</div>
+   <h2 class="sec-title" id="tSecTitle">Featured Smartphones</h2>
+  </div>
+  <div class="offer-strip" id="offerBanner"></div>
+
+  <!-- 3-Option Bar: Search Bar + Find Product + Back to Home -->
+  <div class="tool-bar">
+   <input id="prodSearchInp" type="search" autocomplete="off">
+   <button class="tbtn-find" id="prodFindBtn" type="button"></button>
+   <button class="tbtn-back" id="prodBackHomeBtn" type="button"></button>
+  </div>
+
+  <div class="prod-grid" id="prodList"></div>
+  <div style="text-align:center;margin-bottom:18px">
+   <button class="tbtn-back" id="prodBottomHomeBtn" type="button" style="padding:11px 22px"></button>
+  </div>
+ </div>
+</section>
+
+<!-- CHECKOUT / BUY VIEW -->
+<section class="view" id="vBuy">
+ <div class="sub-wrap">
+  <div class="card">
+   <img id="buyItemImg" class="prod-img" style="display:none;height:160px" alt="">
+   <h2 id="buyItemTitle">Buy Product</h2>
+   <div class="price" id="buyItemPrice">₹0</div>
+   <label for="cName" id="lblName"></label>
+   <input id="cName" type="text">
+   <label for="cHome" id="lblHome"></label>
+   <input id="cHome" type="text">
+   <label for="cOther" id="lblOther"></label>
+   <input id="cOther" type="text">
+   <div class="row2">
+    <div><label for="cPin" id="lblPin"></label><input id="cPin" type="tel" maxlength="6" inputmode="numeric" placeholder="700001"></div>
+    <div><label for="cPhone" id="lblPhone"></label><input id="cPhone" type="tel" maxlength="10" inputmode="numeric" placeholder="9876543210"></div>
+   </div>
+   <div class="err" id="buyErr"></div>
+   <button class="btn ok" id="placeOrdBtn" type="button"></button>
+   <button class="btn alt" id="cancelBuyBtn" type="button"></button>
+  </div>
+ </div>
+</section>
+
+<!-- CUSTOMER MY ORDERS & RATING VIEW -->
+<section class="view" id="vOrders">
+ <div class="sub-wrap">
+  <div class="card">
+   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+    <h2 style="margin:0" id="tOrdersHead"></h2>
+    <button class="hdr-btn" id="backStoreBtn" type="button">← <span id="tBackShop"></span></button>
+   </div>
+   <div id="custOrdList"></div>
+  </div>
+ </div>
+</section>
+
+<!-- CUSTOMER 3-LINE MENU VIEW -->
+<section class="view" id="vCustMenu">
+ <div class="sub-wrap">
+  <div class="card">
+   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+    <div>
+     <h2 style="margin:0" id="tCmTitle">☰ Menu</h2>
+     <div style="font-size:12.5px;color:var(--brand);font-weight:700;margin-top:2px" id="cmGreeting"></div>
+    </div>
+    <button class="hdr-btn" id="cmBackBtn" type="button">← <span id="tCmBack"></span></button>
+   </div>
+   <div class="menu-list">
+    <button class="menu-item" id="cmNameBtn" type="button">
+     <div>👤 <span id="tCmName"></span><span class="sub" id="tCmNameSub"></span></div>
+     <span>▾</span>
+    </button>
+    <div class="sub-box" id="cmBoxName">
+     <label for="custNameInp" id="lblCmNameInp"></label>
+     <input id="custNameInp" type="text">
+     <label for="custPhoneInp" id="lblCmPhoneInp"></label>
+     <input id="custPhoneInp" type="tel" maxlength="15" inputmode="numeric" placeholder="9876543210">
+     <label for="custAddrInp" id="lblCmAddrInp"></label>
+     <input id="custAddrInp" type="text">
+     <button class="btn ok" id="saveCustNameBtn" type="button"></button>
+     <div class="toast" id="custNameToast"></div>
+    </div>
+
+    <button class="menu-item" id="cmLangBtn" type="button">
+     <div>🌐 <span id="tCmLang"></span><span class="sub" id="tCmLangSub"></span></div>
+     <span>▾</span>
+    </button>
+    <div class="sub-box" id="cmBoxLang">
+     <div class="lang-pills-cust">
+      <button class="lang-btn" data-lang="hi" type="button">हिंदी</button>
+      <button class="lang-btn" data-lang="en" type="button">English</button>
+      <button class="lang-btn" data-lang="bn" type="button">বাংলা</button>
+      <button class="lang-btn" data-lang="ta" type="button">தமிழ்</button>
+      <button class="lang-btn" data-lang="ja" type="button">日本語</button>
+      <button class="lang-btn" data-lang="mr" type="button">मराठी</button>
+      <button class="lang-btn" data-lang="te" type="button">తెలుగు</button>
+      <button class="lang-btn" data-lang="gu" type="button">ગુજરાતી</button>
+      <button class="lang-btn" data-lang="kn" type="button">ಕನ್ನಡ</button>
+      <button class="lang-btn" data-lang="pa" type="button">ਪੰਜਾਬੀ</button>
+      <button class="lang-btn" data-lang="ml" type="button">മലയാളം</button>
+      <button class="lang-btn" data-lang="or" type="button">ଓଡ଼ିଆ</button>
+     </div>
+    </div>
+
+    <button class="menu-item" id="cmOrdBtn" type="button">
+     <div>📦 <span id="tCmOrd"></span><span class="sub" id="tCmOrdSub"></span></div>
+     <span>▾</span>
+    </button>
+    <div class="sub-box" id="cmBoxOrd">
+     <div class="stat-grid">
+      <div class="stat-box"><b id="cmTotOrd">0</b><small id="tCmTotLbl"></small></div>
+      <div class="stat-box"><b id="cmAccOrd" style="color:var(--ok)">0</b><small id="tCmAccLbl"></small></div>
+      <div class="stat-box"><b id="cmRevOrd" style="color:var(--warn)">0</b><small id="tCmRevLbl"></small></div>
+     </div>
+     <button class="btn" id="cmGoOrdersBtn" type="button"></button>
+    </div>
+
+    <button class="menu-item" id="cmSupBtn" type="button">
+     <div>📞 <span id="tCmSup"></span><span class="sub" id="tCmSupSub"></span></div>
+     <span>▾</span>
+    </button>
+    <div class="sub-box" id="cmBoxSup">
+     <div class="sup-box" id="cmSupInfo"></div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- HIDDEN OWNER LOGIN / FORGOT PASSWORD -->
+<section class="view" id="vOwnLogin">
+ <div class="sub-wrap">
+  <div class="card">
+   <div class="hidden-badge" id="tHiddenNoteLogin"></div>
+   <h2 id="ownAuthTitle"></h2>
+   <div id="setupFields">
+    <label for="setShop" id="lblSetShop"></label>
+    <input id="setShop" type="text" placeholder="Mobile Hub">
+    <label for="setOwner" id="lblSetOwner"></label>
+    <input id="setOwner" type="text">
+    <label for="setRec" id="lblSetRec"></label>
+    <input id="setRec" type="text">
+   </div>
+   <div id="loginPinBox">
+    <label for="ownPin" id="lblOwnPin"></label>
+    <input id="ownPin" type="password" placeholder="****">
+   </div>
+   <div id="forgotBox" style="display:none">
+    <label for="fpRec" id="lblFpRec"></label>
+    <input id="fpRec" type="text">
+    <label for="fpNewPin" id="lblFpNew"></label>
+    <input id="fpNewPin" type="password">
+   </div>
+   <div class="err" id="ownErr"></div>
+   <div class="toast" id="loginToast"></div>
+   <button class="btn" id="ownLoginBtn" type="button"></button>
+   <button class="link-btn" id="forgotToggleBtn" type="button" style="display:none"></button>
+   <button class="btn alt" id="ownBackBtn" type="button"></button>
+  </div>
+ </div>
+</section>
+
+<!-- HIDDEN OWNER ANALYTICS & SETTINGS DASHBOARD -->
+<section class="view" id="vSettings">
+ <div class="container">
+  <div class="adm-shell">
+   <aside class="adm-side">
+    <div class="adm-prof">
+     <div class="adm-av" id="admAv">👑</div>
+     <div>
+      <small id="tAdmRole">Admin Panel</small>
+      <strong id="admOwnerName">Owner</strong>
+     </div>
+    </div>
+    <div class="adm-nav">
+     <button class="adm-nav-btn on" data-adm="paneDash" type="button"><span class="adm-ico" style="background:#eef2ff;color:#0f3cf0">📊</span><span id="tNavDash">Analytics Dashboard</span></button>
+     <button class="adm-nav-btn" data-adm="paneHero" type="button"><span class="adm-ico" style="background:#fef3c7;color:#b45309">🎨</span><span id="tMiHero"></span></button>
+     <button class="adm-nav-btn" data-adm="paneOwner" type="button"><span class="adm-ico" style="background:#ede9fe;color:#6d28d9">👤</span><span id="tMiOwner"></span></button>
+     <button class="adm-nav-btn" data-adm="panePass" type="button"><span class="adm-ico" style="background:#fee2e2;color:#b91c1c">🔑</span><span id="tMiPass"></span></button>
+     <button class="adm-nav-btn" data-adm="paneSecCode" type="button"><span class="adm-ico" style="background:#fce7f3;color:#be185d">🕵️</span><span id="tMiSecCode"></span></button>
+     <button class="adm-nav-btn" id="miAddProd" type="button"><span class="adm-ico" style="background:#dcfce7;color:#15803d">➕</span><span id="tMiAddProd"></span></button>
+     <button class="adm-nav-btn" id="miOrdPanel" type="button"><span class="adm-ico" style="background:#dbeafe;color:#1d4ed8">📦</span><span id="tMiOrdPanel"></span></button>
+     <button class="adm-nav-btn" data-adm="paneLang" type="button"><span class="adm-ico" style="background:#e0f2fe;color:#0369a1">🌐</span><span id="tMiLang"></span></button>
+     <button class="adm-nav-btn" id="miCustView" type="button"><span class="adm-ico" style="background:#f1f5f9;color:#334155">👁️</span><span id="tMiCustView"></span></button>
+     <button class="adm-nav-btn" id="miCopyLink" type="button"><span class="adm-ico" style="background:#f1f5f9;color:#334155">🔗</span><span id="tMiCopyLink"></span></button>
+     <button class="adm-nav-btn" id="miCopyOwnLink" type="button"><span class="adm-ico" style="background:#fef3c7;color:#92400e">🗝️</span><span id="tMiCopyOwn"></span></button>
+    </div>
+    <div class="toast" id="copyToast" style="margin-top:8px"></div>
+   </aside>
+
+   <div class="adm-main">
+    <div class="adm-top">
+     <div>
+      <h2 style="margin:0;font-size:17px" id="tSetTitle"></h2>
+      <div style="font-size:11.5px;color:var(--muted)" id="curOwnerSub"></div>
+     </div>
+     <div style="display:flex;align-items:center;gap:8px">
+      <span class="adm-live"><span class="adm-dot"></span><span id="admActiveBadge">Active Now: 1</span></span>
+      <button class="hdr-btn" id="setCloseBtn" type="button">✕ <span id="tClose"></span></button>
+     </div>
+    </div>
+
+    <div class="hidden-badge" id="tHiddenNoteMenu" style="margin-bottom:0"></div>
+
+    <!-- PANE 1: ANALYTICS DASHBOARD -->
+    <div class="adm-pane on" id="paneDash">
+     <div class="kpi-grid">
+      <div class="kpi-card">
+       <div>
+        <div class="kpi-val" id="kpiRev">₹0</div>
+        <div class="kpi-lbl" id="tKpiRev">Total Received</div>
+        <div class="kpi-sub" id="kpiRevSub">0 Accepted Orders</div>
+       </div>
+       <span class="kpi-pill kpi-amber" id="kpiRevPill">+₹0 Today</span>
+      </div>
+      <div class="kpi-card">
+       <div>
+        <div class="kpi-val" id="kpiVis">1</div>
+        <div class="kpi-lbl" id="tKpiVis">Website Visits</div>
+        <div class="kpi-sub" id="kpiVisSub">Active Now: 1</div>
+       </div>
+       <span class="kpi-pill kpi-purple" id="kpiVisPill">Live Traffic</span>
+      </div>
+      <div class="kpi-card">
+       <div>
+        <div class="kpi-val" id="kpiBuy">0</div>
+        <div class="kpi-lbl" id="tKpiBuy">Products Sold</div>
+        <div class="kpi-sub" id="kpiBuySub">0 Total Orders</div>
+       </div>
+       <span class="kpi-pill kpi-coral" id="kpiBuyPill">0% Rate</span>
+      </div>
+      <div class="kpi-card">
+       <div>
+        <div class="kpi-val" id="kpiUsers">0</div>
+        <div class="kpi-lbl" id="tKpiUsers">Signed-Up Users</div>
+        <div class="kpi-sub" id="kpiUsersSub">Unique Customers</div>
+       </div>
+       <span class="kpi-pill kpi-pink" id="kpiUsersPill">Registered</span>
+      </div>
+     </div>
+
+     <div class="adm-mid" style="margin-top:14px">
+      <div>
+       <div class="adm-card">
+        <div class="adm-card-hd">
+         <h3 id="tChartSales">Sales &amp; Visits Chart</h3>
+         <span class="adm-badge-soft">7 Days</span>
+        </div>
+        <div class="bar-chart" id="admBarChart"></div>
+        <div style="display:flex;gap:14px;margin-top:8px;font-size:11px;font-weight:700;color:var(--muted)">
+         <span><span style="display:inline-block;width:9px;height:9px;border-radius:2px;background:#475569;margin-right:4px"></span>Visits</span>
+         <span><span style="display:inline-block;width:9px;height:9px;border-radius:2px;background:#f43f5e;margin-right:4px"></span>Orders / Sales</span>
+        </div>
+       </div>
+
+       <div class="ring-grid">
+        <div class="ring-card">
+         <div>
+          <small id="tRingDone">Completed (Buy)</small>
+          <b id="stBuy">0</b>
+          <small id="tStBuy" style="margin-top:2px"></small>
+         </div>
+         <svg width="48" height="48" viewBox="0 0 48 48">
+          <circle cx="24" cy="24" r="18" fill="none" stroke="#e2e8f0" stroke-width="5"/>
+          <circle id="ringAccArc" cx="24" cy="24" r="18" fill="none" stroke="#10b981" stroke-width="5" stroke-dasharray="113" stroke-dashoffset="30" stroke-linecap="round" transform="rotate(-90 24 24)"/>
+         </svg>
+        </div>
+        <div class="ring-card">
+         <div>
+          <small id="tRingProg">In Review / Cancel</small>
+          <b id="stOrd">0</b>
+          <small style="margin-top:2px"><span id="tStCan"></span>: <span id="stCan" style="color:var(--bad)">0</span></small>
+         </div>
+         <svg width="48" height="48" viewBox="0 0 48 48">
+          <circle cx="24" cy="24" r="18" fill="none" stroke="#e2e8f0" stroke-width="5"/>
+          <circle id="ringRevArc" cx="24" cy="24" r="18" fill="none" stroke="#f59e0b" stroke-width="5" stroke-dasharray="113" stroke-dashoffset="55" stroke-linecap="round" transform="rotate(-90 24 24)"/>
+         </svg>
+        </div>
+       </div>
+      </div>
+
+      <div class="adm-card">
+       <div class="adm-card-hd">
+        <h3 id="tDonutTitle">Order Breakdown</h3>
+        <span class="adm-badge-soft" id="curStatsSub"></span>
+       </div>
+       <div class="donut-wrap">
+        <svg width="150" height="150" viewBox="0 0 150 150">
+         <circle cx="75" cy="75" r="54" fill="none" stroke="#f1f5f9" stroke-width="18"/>
+         <circle id="dnAcc" cx="75" cy="75" r="54" fill="none" stroke="#f59e0b" stroke-width="18" stroke-dasharray="110 340" stroke-dashoffset="0" transform="rotate(-90 75 75)"/>
+         <circle id="dnRev" cx="75" cy="75" r="54" fill="none" stroke="#7c3aed" stroke-width="18" stroke-dasharray="110 340" stroke-dashoffset="-110" transform="rotate(-90 75 75)"/>
+         <circle id="dnCan" cx="75" cy="75" r="54" fill="none" stroke="#ec4899" stroke-width="18" stroke-dasharray="119 340" stroke-dashoffset="-220" transform="rotate(-90 75 75)"/>
+         <text x="75" y="70" text-anchor="middle" font-size="13" font-weight="800" fill="#64748b">Orders</text>
+         <text id="dnTotalTxt" x="75" y="92" text-anchor="middle" font-size="22" font-weight="900" fill="#0f172a">0</text>
+        </svg>
+       </div>
+       <div style="font-size:12px;font-weight:800;color:var(--muted);margin-bottom:4px" id="tListHead"></div>
+       <div class="mini-list" id="statsMiniList"></div>
+      </div>
+     </div>
+    </div>
+
+    <!-- PANE 2: HERO BANNER -->
+    <div class="adm-pane" id="paneHero">
+     <div class="adm-card">
+      <div class="adm-card-hd"><h3 id="tMiHeroSub"></h3></div>
+      <label id="lblHTheme"></label>
+      <div class="lang-pills" style="grid-template-columns:1fr 1fr;margin-bottom:8px">
+       <button class="lang-btn" data-theme="blue" type="button">🔵 Deep Blue</button>
+       <button class="lang-btn" data-theme="green" type="button">🟢 Deep Green</button>
+      </div>
+      <label id="lblHImg"></label>
+      <label class="img-pick" for="hImgFile">
+       <span style="font-size:22px">🖼️</span>
+       <span id="tPickHeroImg" style="font-size:13px;font-weight:700;color:var(--brand)"></span>
+       <input id="hImgFile" type="file" accept="image/*">
+      </label>
+      <div class="img-prev-wrap" id="hImgWrap">
+       <img id="hImgPrev" class="img-prev" alt="">
+       <button class="link-btn" id="hImgClearBtn" type="button"></button>
+      </div>
+      <label for="editHeroEye" id="lblHEye"></label>
+      <input id="editHeroEye" type="text">
+      <label for="editHeroTitle" id="lblHTitle"></label>
+      <input id="editHeroTitle" type="text">
+      <label for="editHeroSub" id="lblHSub"></label>
+      <textarea id="editHeroSub" rows="2"></textarea>
+      <button class="btn ok" id="saveHeroBtn" type="button"></button>
+      <div class="toast" id="heroToast"></div>
+     </div>
+    </div>
+
+    <!-- PANE 3: OWNER, SHOP & SUPPORT -->
+    <div class="adm-pane" id="paneOwner">
+     <div class="adm-card">
+      <label for="editShopName" id="lblEditShop"></label>
+      <input id="editShopName" type="text">
+      <label for="editOwnerName" id="lblEditOwner"></label>
+      <input id="editOwnerName" type="text">
+      <label for="editSupPhone" id="lblEditSup"></label>
+      <input id="editSupPhone" type="tel" placeholder="+91 9876543210">
+      <button class="btn ok" id="saveOwnerBtn" type="button"></button>
+      <div class="toast" id="ownerToast"></div>
+     </div>
+    </div>
+
+    <!-- PANE 4: PASSWORD -->
+    <div class="adm-pane" id="panePass">
+     <div class="adm-card">
+      <div class="adm-card-hd"><h3 id="tMiPassSub"></h3></div>
+      <label for="oldPass" id="lblOldPass"></label>
+      <input id="oldPass" type="password" placeholder="****">
+      <label for="newPass" id="lblNewPass"></label>
+      <input id="newPass" type="password">
+      <label for="newRec" id="lblNewRec"></label>
+      <input id="newRec" type="text">
+      <div class="err" id="passErr"></div>
+      <button class="btn ok" id="savePassBtn" type="button"></button>
+      <div class="toast" id="passToast"></div>
+     </div>
+    </div>
+
+    <!-- PANE 5: SECRET SEARCH CODE -->
+    <div class="adm-pane" id="paneSecCode">
+     <div class="adm-card">
+      <div class="adm-card-hd"><h3 id="tMiSecCodeSub"></h3></div>
+      <label for="oldSecCode" id="lblOldSecCode"></label>
+      <input id="oldSecCode" type="text">
+      <label for="newSecCode" id="lblNewSecCode"></label>
+      <input id="newSecCode" type="text">
+      <div class="err" id="secCodeErr"></div>
+      <button class="btn ok" id="saveSecCodeBtn" type="button"></button>
+      <div class="toast" id="secCodeToast"></div>
+     </div>
+    </div>
+
+    <!-- PANE 6: LANGUAGE -->
+    <div class="adm-pane" id="paneLang">
+     <div class="adm-card">
+      <div class="adm-card-hd"><h3>🌐 Language Settings</h3><span class="adm-badge-soft" id="curLangSub">हिंदी / English / বাংলা</span></div>
+      <div class="lang-pills">
+       <button class="lang-btn" data-lang="hi" type="button">हिंदी</button>
+       <button class="lang-btn" data-lang="en" type="button">English</button>
+       <button class="lang-btn" data-lang="bn" type="button">বাংলা</button>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- HIDDEN OWNER ORDER & PRODUCT PANEL -->
+<section class="view" id="vOwner">
+ <div class="sub-wrap">
+  <div class="card" style="background:var(--soft);border-color:var(--brand)">
+   <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+    <div>
+     <strong id="ownHello"></strong>
+     <div style="font-size:12px;color:var(--muted)" id="ownSubInfo"></div>
+    </div>
+    <button class="hdr-btn" id="ownBackSetBtn" type="button">⚙️ <span id="tBackSet"></span></button>
+   </div>
+  </div>
+
+  <div class="own-nav">
+   <button id="ot1" class="on" type="button">🔔 <span id="tTabOrd"></span> (<span id="newOrdBadge">0</span>)</button>
+   <button id="ot2" type="button">📱 <span id="tTabProd"></span></button>
+  </div>
+
+  <div id="ownOrdersPane">
+   <div class="card">
+    <h2 id="tInPanelTitle"></h2>
+    <div id="ownOrdList"></div>
+   </div>
+  </div>
+
+  <div id="ownProdsPane" style="display:none">
+   <div class="card">
+    <h2 id="tOfferEditTitle"></h2>
+    <input id="editOffer" type="text">
+    <button class="btn ok" id="saveOfferBtn" type="button"></button>
+    <div class="toast" id="offerToast"></div>
+   </div>
+
+   <div class="card">
+    <h2 id="tAddProdTitle"></h2>
+    <label id="lblPImg"></label>
+    <label class="img-pick" for="pImgFile">
+     <span style="font-size:22px">🖼️</span>
+     <span id="tPickImgBtn" style="font-size:13px;font-weight:700;color:var(--brand)"></span>
+     <input id="pImgFile" type="file" accept="image/*">
+    </label>
+    <div class="img-prev-wrap" id="pImgWrap">
+     <img id="pImgPrev" class="img-prev" alt="">
+     <button class="link-btn" id="pImgClearBtn" type="button"></button>
+    </div>
+
+    <label for="pName" id="lblPName"></label>
+    <input id="pName" type="text" placeholder="Redmi Note 14 Pro (8GB/256GB)">
+    <div class="row2">
+     <div><label for="pPrice" id="lblPPrice"></label><input id="pPrice" type="number" placeholder="18999"></div>
+     <div><label for="pTag" id="lblPTag"></label><input id="pTag" type="text" placeholder="20% OFF + Cover"></div>
+    </div>
+    <label for="pDesc" id="lblPDesc"></label>
+    <textarea id="pDesc" rows="2" placeholder="5G · 5000mAh · 1 Year Warranty"></textarea>
+    <div class="err" id="prodErr"></div>
+    <button class="btn ok" id="addProdBtn" type="button"></button>
+    <div class="toast" id="prodToast"></div>
+   </div>
+
+   <div class="card">
+    <h2 id="tCurProdTitle"></h2>
+    <div id="ownProdList"></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<footer>
+ <span>© <span id="footShop">Mobile Hub</span> · <span id="tVerified">Verified Store</span></span>
+</footer>
+
+</div>
+</div>
+
+<div class="preview-bar" id="unlockToast" style="background:#0f3cf0"></div>
+<div class="preview-bar" id="previewBar">
+ <span id="tPreviewLbl">👁️ Customer Preview</span>
+ <button id="exitPreviewBtn" type="button">← View to Owner</button>
+</div>
+
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+function ld(k,def){try{var v=localStorage.getItem(k);return v?JSON.parse(v):def}catch(e){return def}}
+function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+
+function fitDesktop(){
+ var vw=document.documentElement.clientWidth||window.innerWidth;
+ var stage=$('pageStage'),clip=$('stageClip');
+ if(vw<1020){
+  var s=vw/1020;
+  stage.style.width='1020px';
+  stage.style.transform='scale('+s+')';
+  clip.style.height=Math.ceil(stage.scrollHeight*s)+'px';
+ }else{
+  stage.style.width='100%';
+  stage.style.transform='none';
+  clip.style.height='auto';
+ }
+}
+window.addEventListener('resize',fitDesktop);
+
+var I18N={
+ hi:{
+  shopTag:'Genuine Smartphones & Accessories',verified:'वेरिफाइड स्टोर',
+  defOffer:'🔥 स्पेशल ऑफ़र: आज के हर फ़ोन पर फ्री बैक कवर + ग्लास!',
+  heroEye:'GENUINE PHONES & BEST DEALS',heroTitle:'आपके शहर का भरोसेमंद स्मार्टफोन और टेक स्टोर',
+  heroSub:'नए 5G स्मार्टफोन, शानदार ऑफ़र और तेज़ होम डिलीवरी — अभी अपना पसंदीदा फ़ोन ऑर्डर करें।',
+  secEye:'OUR COLLECTION',secTitle:'लोकप्रिय स्मार्टफोन व प्रोडक्ट्स',
+  phSearch:'🔍 प्रोडक्ट का नाम सर्च करें (जैसे: Samsung, Redmi)...',btnFind:'🔍 Find Product',btnBackHome:'← Back to Home',
+  noSearchHit:'इस नाम से कोई प्रोडक्ट नहीं मिला।',
+  myOrders:'मेरे ऑर्डर',backShop:'दुकान',ordersHead:'📦 मेरे ऑर्डर',close:'बंद करें',
+  lblName:'आपका नाम *',phName:'जैसे: सुजॉय दास',
+  lblHome:'Home Address (घर का पूरा पता) *',phHome:'मकान नं., गली, मोहल्ला / गाँव, शहर',
+  lblOther:'Other Address (अन्य पता - वैकल्पिक)',phOther:'जैसे: मंदिर के पास / ऑफिस का पता',
+  lblPin:'Pin Code *',lblPhone:'Phone Number *',
+  errName:'कृपया अपना नाम और Home Address भरें।',errPin:'कृपया 6 अंकों का सही Pin Code डालें।',errPhone:'कृपया 10 अंकों का सही Phone Number डालें।',
+  buyNow:'+ Buy Now',confirmBuy:'✅ Confirm Buy (ऑर्डर करें)',cancelBuy:'← वापस दुकान पर जाएं',
+  noOrders:'अभी कोई ऑर्डर नहीं है।',noCustOrders:'अभी कोई ग्राहक ऑर्डर नहीं आया है।',
+  review:'⏳ In Review (दुकानदार जाँच रहे हैं)',accepted:'✅ Accepted · डिलीवरी: ',cancelled:'❌ ऑर्डर कैंसिल (Cancelled)',
+  rateLbl:'रेटिंग दें: ',ratedLbl:'आपकी रेटिंग: ',
+  hiddenNote:'🔒 यह हिडन रहेगा — सिर्फ़ ओनर के फोन पर ही दिखेगा। शेयर किए गए लिंक पर ग्राहकों को सिर्फ़ प्रोडक्ट, Buy और स्टेटस दिखेगा।',
+  setupTitle:'👑 Owner सेटअप (पहली बार)',loginTitle:'🔐 Owner Settings Login',
+  lblSetShop:'दुकान का नाम',lblSetOwner:'ओनर का नाम (Owner Name)',phSetOwner:'आपका नाम',
+  lblSetRec:'रिकवरी कोड / मोबाइल (पासवर्ड भूलने पर काम आएगा)',phSetRec:'जैसे: 9876543210 या 1122',
+  lblOwnPin:'ओनर पासवर्ड / PIN (कम से कम 4 अंक)',lblFpRec:'अपना रिकवरी कोड या दुकान का नाम डालें',phFpRec:'रिकवरी कोड / दुकान का नाम',
+  lblFpNew:'नया पासवर्ड / PIN सेट करें',phFpNew:'नया पासवर्ड',
+  btnSaveOpen:'💾 सेव करें और Settings खोलें',btnOpen:'🔓 Settings खोलें',btnSetNew:'🔑 नया पासवर्ड सेट करें',
+  forgotShow:'❓ पासवर्ड भूल गए? (Forgot Password)',forgotHide:'← पासवर्ड से लॉगिन करें',ownBack:'← दुकान पर लौटें',
+  errPinShort:'कम से कम 4 अंकों का पासवर्ड बनाएं।',errRecMismatch:'रिकवरी कोड या दुकान का नाम मेल नहीं खाया।',errWrongPin:'गलत पासवर्ड! Forgot Password से बदल सकते हैं।',
+  setTitle:'⚙️ Owner Settings',
+  miHero:'हेडर / हीरो बैनर बदलें (Photo & Text)',miHeroSub:'ऊपर वाले बैनर की फोटो, टेक्स्ट और रंग बदलें',
+  lblHTheme:'बैनर का गहरा रंग चुनें',lblHImg:'हीरो बैनर के लिए फोटो चुनें',pickHeroImg:'📷 फोटो चुनें / चिपकाएं',clearHeroImg:'✕ फोटो हटाएं',
+  lblHEye:'ऊपर की छोटी लाइन (Eyebrow Text)',lblHTitle:'मुख्य बड़ा टेक्स्ट (Headline)',lblHSub:'नीचे का विवरण (Subtitle Text)',
+  btnSaveHero:'💾 हीरो बैनर सेव करें',toastHero:'✅ हीरो बैनर अपडेट हो गया!',
+  miOwner:'ओनर नेम सेव / बदलें',
+  lblEditShop:'दुकान का नाम',lblEditOwner:'ओनर का नाम (नए ओनर का नाम डालकर बदल सकते हैं)',btnSaveOwner:'💾 सेव / ओनर बदलें',toastOwner:'✅ ओनर अपडेट हो गया: ',
+  miPass:'पासवर्ड बदलें / Forgot Password',miPassSub:'नया पासवर्ड या रिकवरी कोड सेट करें',
+  lblOldPass:'पुराना पासवर्ड (या रिकवरी कोड)',lblNewPass:'नया पासवर्ड',phNewPass:'कम से कम 4 अंक',lblNewRec:'रिकवरी कोड / मोबाइल (वैकल्पिक)',phNewRec:'पासवर्ड भूलने पर काम आएगा',
+  btnSavePass:'🔑 पासवर्ड अपडेट करें',errOldPass:'पुराना पासवर्ड या रिकवरी कोड गलत है।',toastPass:'✅ पासवर्ड सफलतापूर्वक बदल गया!',
+  miSecCode:'सर्च सीक्रेट कोड बदलें',miSecCodeSub:'सर्च बार से हिडन सेटिंग खोलने का नया कोड सेट करें',lblOldSecCode:'मौजूदा सीक्रेट सर्च कोड',phOldSecCode:'पुराना सीक्रेट कोड डालें',lblNewSecCode:'नया सीक्रेट सर्च कोड',phNewSecCode:'कम से कम 4 अक्षर / शब्द',btnSaveSecCode:'🕵️ नया सीक्रेट कोड सेव करें',errOldSecCode:'मौजूदा सीक्रेट सर्च कोड गलत है।',errNewSecCode:'नया सीक्रेट कोड कम से कम 4 अक्षर का रखें।',toastSecCode:'✅ नया सीक्रेट सर्च कोड सेव हो गया! अब इसी कोड से सेटिंग खुलेगी।',
+  miAddProd:'ऐड प्रोडक्ट्स (Add Products)',miAddProdSub:'फोटो, कीमत और विवरण के साथ नया प्रोडक्ट जोड़ें',
+  miOrdPanel:'ऑर्डर पैनल (Order Panel)',miOrdSub:'ऑर्डर देखें, Accept / Cancel करें',
+  miLang:'लैंग्वेज सेटिंग्स (Language)',miStats:'टोटल बाय / ऑर्डर / कैंसिल लिस्ट',
+  stBuy:'टोटल बाय',stOrd:'टोटल ऑर्डर',stCan:'टोटल कैंसिल',listHead:'ग्राहक व ऑर्डर लिस्ट:',noStats:'अभी कोई ऑर्डर लिस्ट नहीं है।',
+  stShortAcc:'Buy',stShortCan:'Cancel',stShortRev:'Review',
+  miCustView:'कस्टमर प्रीव्यू देखें',miCustSub:'सिर्फ़ आपको "View to Owner" बटन दिखेगा, ग्राहकों को नहीं',
+  miCopyLink:'कस्टमर शेयर लिंक कॉपी करें',miCopySub:'ग्राहकों को भेजने का लिंक — इसमें सेटिंग व View to Owner छुपा रहेगा',
+  miCopyOwn:'ओनर सीक्रेट लिंक कॉपी करें (?owner=1)',miCopyOwnSub:'सिर्फ़ अपने फोन पर पहली बार ओनर लॉगिन खोलने के लिए',
+  toastCopy:'✅ लिंक कॉपी हो गया: ',
+  previewLbl:'👁️ कस्टमर प्रीव्यू',exitPreview:'← View to Owner',
+  ownSub:'हिडन एडमिन कंट्रोल',backSet:'Settings',tabOrd:'ऑर्डर्स',tabProd:'ऐड प्रोडक्ट्स व ऑफ़र',
+  inPanelTitle:'📥 ग्राहकों के ऑर्डर (Order Panel)',
+  etas:['1 दिन में डिलीवरी','2 दिन में डिलीवरी','आज शाम तक डिलीवरी','3–4 दिन में डिलीवरी'],
+  btnAcc:'✅ Accept ऑर्डर',btnCan:'❌ Cancel / Reject',
+  offerEdit:'🔥 ऑफ़र बैनर बदलें',btnUpdateOffer:'💾 अपडेट करें',toastOffer:'✅ ऑफ़र अपडेट हो गया!',
+  addProd:'➕ नया प्रोडक्ट जोड़ें (Add Product)',lblPImg:'प्रोडक्ट की इमेज चुनें (वैकल्पिक)',pickImgBtn:'📷 फोन / गैलरी से फोटो चुनें',clearImgBtn:'✕ फोटो हटाएं',
+  lblPName:'प्रोडक्ट / फ़ोन का नाम *',lblPPrice:'कीमत (₹) *',lblPTag:'ऑफ़र टैग',lblPDesc:'प्रोडक्ट के बारे में छोटा विवरण',
+  errProd:'कृपया प्रोडक्ट का नाम और सही कीमत डालें।',
+  btnAddProd:'💾 सेव करें (वेबसाइट में दिखने लगेगा)',toastProd:'✅ प्रोडक्ट सेव हो गया और वेबसाइट पर दिखने लगा है!',curProd:'📦 मौजूदा प्रोडक्ट्स',
+  cmTitle:'☰ कस्टमर मेनू',cmGreet:'👋 नमस्ते, ',cmName:'मेरी प्रोफ़ाइल (नाम / नंबर / पता)',cmNameSub:'अपनी मर्जी से नाम, नंबर और पता सेव करें — खरीदारी में अपने आप भर जाएगा',lblCmNameInp:'आपका नाम',phCmName:'जैसे: सुजॉय दास',lblCmPhoneInp:'मोबाइल नंबर (वैकल्पिक)',lblCmAddrInp:'पता / शहर (वैकल्पिक)',phCmAddr:'जैसे: कोलकाता / घर का पता',btnSaveCmName:'💾 प्रोफ़ाइल सेव करें',toastCmName:'✅ आपकी प्रोफ़ाइल सेव हो गई!',
+  cmLang:'भाषा चुनें (Language)',cmLangSub:'हिंदी, বাংলা, English, தமிழ், 日本語 व अन्य भाषाएं',
+  cmOrd:'कुल ऑर्डर देखें',cmOrdSub:'अपने सभी ऑर्डर की संख्या और स्टेटस देखें',cmTotLbl:'कुल ऑर्डर',cmAccLbl:'Accepted',cmRevLbl:'In Review',cmGoOrders:'📦 सभी ऑर्डर खोलें',
+  cmSup:'कस्टमर सपोर्ट (Customer Support)',cmSupSub:'ओनर का कस्टमर सपोर्ट नंबर व सहायता',supOwnerLbl:'ओनर कस्टमर सपोर्ट नंबर:',supPending:'⏳ ओनर से बात होने के बाद कस्टमर सपोर्ट नंबर यहां अपडेट किया जाएगा।',lblEditSup:'कस्टमर सपोर्ट नंबर (Customer Support Phone)'
+ },
+ en:{
+  shopTag:'Genuine Smartphones & Accessories',verified:'Verified Store',
+  defOffer:'🔥 Special Offer: Free Back Cover + Tempered Glass on every phone today!',
+  heroEye:'GENUINE PHONES & BEST DEALS',heroTitle:'Smartphones & Tech Solutions for Everyone',
+  heroSub:'Latest 5G smartphones, verified warranty, and fast local delivery — order directly from our store.',
+  secEye:'OUR COLLECTION',secTitle:'Featured Smartphones',
+  phSearch:'🔍 Search product name (e.g., Samsung, Redmi)...',btnFind:'🔍 Find Product',btnBackHome:'← Back to Home',
+  noSearchHit:'No product matched your search.',
+  myOrders:'My Orders',backShop:'Store',ordersHead:'📦 My Orders',close:'Close',
+  lblName:'Your Name *',phName:'e.g., Sujoy Das',
+  lblHome:'Home Address *',phHome:'House No., Street, Area / City',
+  lblOther:'Other Address (Optional)',phOther:'e.g., Near Temple / Office Address',
+  lblPin:'Pin Code *',lblPhone:'Phone Number *',
+  errName:'Please enter your Name and Home Address.',errPin:'Please enter a valid 6-digit Pin Code.',errPhone:'Please enter a valid 10-digit Phone Number.',
+  buyNow:'+ Buy Now',confirmBuy:'✅ Confirm Buy',cancelBuy:'← Back to Store',
+  noOrders:'You have not placed any orders yet.',noCustOrders:'No customer orders yet.',
+  review:'⏳ In Review (Owner checking)',accepted:'✅ Accepted · Delivery: ',cancelled:'❌ Cancelled',
+  rateLbl:'Rate Order: ',ratedLbl:'Your Rating: ',
+  hiddenNote:'🔒 Hidden — Visible only on the Owner device. Customers opening the shared link only see products, Buy, and order status.',
+  setupTitle:'👑 Owner Setup (First Time)',loginTitle:'🔐 Owner Settings Login',
+  lblSetShop:'Shop Name',lblSetOwner:'Owner Name',phSetOwner:'Your Name',
+  lblSetRec:'Recovery Code / Mobile (for Forgot Password)',phSetRec:'e.g., 9876543210 or 1122',
+  lblOwnPin:'Owner Password / PIN (min 4 chars)',lblFpRec:'Enter Recovery Code or Shop Name',phFpRec:'Recovery Code / Shop Name',
+  lblFpNew:'Set New Password / PIN',phFpNew:'New Password',
+  btnSaveOpen:'💾 Save & Open Settings',btnOpen:'🔓 Open Settings',btnSetNew:'🔑 Reset Password',
+  forgotShow:'❓ Forgot Password?',forgotHide:'← Login with Password',ownBack:'← Back to Store',
+  errPinShort:'Password must be at least 4 characters.',errRecMismatch:'Recovery code or Shop Name did not match.',errWrongPin:'Wrong password! Use Forgot Password to reset.',
+  setTitle:'⚙️ Owner Settings',
+  miHero:'Edit Hero Banner (Photo & Text)',miHeroSub:'Upload hero photo, edit headline text & deep color',
+  lblHTheme:'Choose Deep Banner Color',lblHImg:'Select Hero Banner Photo',pickHeroImg:'📷 Choose / Paste Photo',clearHeroImg:'✕ Remove Photo',
+  lblHEye:'Top Small Line (Eyebrow)',lblHTitle:'Main Headline Text',lblHSub:'Subtitle Description Text',
+  btnSaveHero:'💾 Save Hero Banner',toastHero:'✅ Hero banner updated!',
+  miOwner:'Save / Change Owner Name',
+  lblEditShop:'Shop Name',lblEditOwner:'Owner Name (Enter a new name to transfer ownership)',btnSaveOwner:'💾 Save / Change Owner',toastOwner:'✅ Owner updated: ',
+  miPass:'Change / Forgot Password',miPassSub:'Update password or recovery code',
+  lblOldPass:'Old Password (or Recovery Code)',lblNewPass:'New Password',phNewPass:'Min 4 characters',lblNewRec:'Recovery Code / Mobile (Optional)',phNewRec:'Used for Forgot Password',
+  btnSavePass:'🔑 Update Password',errOldPass:'Old password or recovery code is incorrect.',toastPass:'✅ Password updated successfully!',
+  miSecCode:'Change Secret Search Code',miSecCodeSub:'Set your own private code to reveal hidden settings from Search Bar',lblOldSecCode:'Current Secret Search Code',phOldSecCode:'Enter current secret code',lblNewSecCode:'New Secret Search Code',phNewSecCode:'At least 4 characters',btnSaveSecCode:'🕵️ Save New Secret Code',errOldSecCode:'Current secret search code is incorrect.',errNewSecCode:'New secret code must be at least 4 characters.',toastSecCode:'✅ New secret search code saved! Use the new code in Search Bar.',
+  miAddProd:'Add Products',miAddProdSub:'Select product image, set price & short description',
+  miOrdPanel:'Order Panel',miOrdSub:'View orders & Accept / Cancel',
+  miLang:'Language Settings',miStats:'Total Buy / Order / Cancel List',
+  stBuy:'Total Buy',stOrd:'Total Orders',stCan:'Total Cancelled',listHead:'Customer & Order List:',noStats:'No orders in list yet.',
+  stShortAcc:'Buy',stShortCan:'Cancel',stShortRev:'Review',
+  miCustView:'Preview Customer View',miCustSub:'Only you see the "View to Owner" button; customers do not',
+  miCopyLink:'Copy Customer Share Link',miCopySub:'Share with customers — Settings & View to Owner stay hidden',
+  miCopyOwn:'Copy Secret Owner Link (?owner=1)',miCopyOwnSub:'Keep private for opening Owner setup on your own phone',
+  toastCopy:'✅ Link copied: ',
+  previewLbl:'👁️ Customer Preview',exitPreview:'← View to Owner',
+  ownSub:'Hidden Admin Control',backSet:'Settings',tabOrd:'Orders',tabProd:'Add Products & Offer',
+  inPanelTitle:'📥 Customer Orders (Order Panel)',
+  etas:['Delivery in 1 Day','Delivery in 2 Days','Delivery Today Evening','Delivery in 3–4 Days'],
+  btnAcc:'✅ Accept Order',btnCan:'❌ Cancel / Reject',
+  offerEdit:'🔥 Edit Offer Banner',btnUpdateOffer:'💾 Update Offer',toastOffer:'✅ Offer banner updated!',
+  addProd:'➕ Add New Product',lblPImg:'Select Product Image (Optional)',pickImgBtn:'📷 Choose Image from Phone / Gallery',clearImgBtn:'✕ Remove Image',
+  lblPName:'Phone / Product Name *',lblPPrice:'Price (₹) *',lblPTag:'Offer Tag',lblPDesc:'Short Description about Product',
+  errProd:'Please enter product name and valid price.',
+  btnAddProd:'💾 Save Product (Shows live on Store)',toastProd:'✅ Product saved and is now live on the website!',curProd:'📦 Current Products',
+  cmTitle:'☰ Customer Menu',cmGreet:'👋 Welcome, ',cmName:'My Profile (Name / Phone / Address)',cmNameSub:'Save your name, phone & address (auto-fills at checkout)',lblCmNameInp:'Your Name',phCmName:'e.g., Sujoy Das',lblCmPhoneInp:'Phone Number (Optional)',lblCmAddrInp:'Address (Optional)',phCmAddr:'House No., Street, Area / City',btnSaveCmName:'💾 Save Profile',toastCmName:'✅ Profile saved!',
+  cmLang:'Choose Language',cmLangSub:'Hindi, Bengali, English, Tamil, Japanese & Indian languages',
+  cmOrd:'Total Orders',cmOrdSub:'Check your total order count and status',cmTotLbl:'Total Orders',cmAccLbl:'Accepted',cmRevLbl:'In Review',cmGoOrders:'📦 View All Orders',
+  cmSup:'Customer Support',cmSupSub:'Owner support contact number & help',supOwnerLbl:'Owner Customer Support Number:',supPending:'⏳ Customer support number will be updated once confirmed with the shop owner.',lblEditSup:'Customer Support Number'
+ },
+ bn:{
+  shopTag:'Genuine Smartphones & Accessories',verified:'ভেরিফায়েড স্টোর',
+  defOffer:'🔥 স্পেশাল অফার: আজ প্রতিটি ফোনের সাথে ফ্রি ব্যাক কভার + গ্লাস!',
+  heroEye:'GENUINE PHONES & BEST DEALS',heroTitle:'আপনার শহরের বিশ্বস্ত স্মার্টফোন ও টেক স্টোর',
+  heroSub:'সেরা 5G স্মার্টফোন, আসল ওয়ারেন্টি এবং দ্রুত ডেলিভারি — আজই অর্ডার করুন।',
+  secEye:'OUR COLLECTION',secTitle:'জনপ্রিয় স্মার্টফোন ও প্রোডাক্ট',
+  phSearch:'🔍 প্রোডাক্টের নাম সার্চ করুন (যেমন: Samsung, Redmi)...',btnFind:'🔍 Find Product',btnBackHome:'← Back to Home',
+  noSearchHit:'এই নামে কোনো প্রোডাক্ট পাওয়া যায়নি।',
+  myOrders:'আমার অর্ডার',backShop:'দোকান',ordersHead:'📦 আমার অর্ডার',close:'বন্ধ করুন',
+  lblName:'আপনার নাম *',phName:'যেমন: সুজয় দাস',
+  lblHome:'Home Address (বাড়ির ঠিকানা) *',phHome:'বাড়ি নং, রাস্তা, এলাকা / শহর',
+  lblOther:'Other Address (অন্য ঠিকানা - ঐচ্ছিক)',phOther:'যেমন: অফিসের ঠিকানা / ল্যান্ডমার্ক',
+  lblPin:'Pin Code *',lblPhone:'Phone Number *',
+  errName:'দয়া করে আপনার নাম এবং Home Address লিখুন।',errPin:'দয়া করে ৬ সংখ্যার সঠিক Pin Code দিন।',errPhone:'দয়া করে ১০ সংখ্যার সঠিক Phone Number দিন।',
+  buyNow:'+ Buy Now',confirmBuy:'✅ Confirm Buy (অর্ডার করুন)',cancelBuy:'← দোকানে ফিরে যান',
+  noOrders:'আপনি এখনও কোনো অর্ডার করেননি।',noCustOrders:'এখনও কোনো কাস্টমার অর্ডার আসেনি।',
+  review:'⏳ In Review (দোকানদার দেখছেন)',accepted:'✅ Accepted · ডেলিভারি: ',cancelled:'❌ অর্ডার ক্যানসেল (Cancelled)',
+  rateLbl:'রেটিং দিন: ',ratedLbl:'আপনার রেটিং: ',
+  hiddenNote:'🔒 এটি হিডেন থাকবে — শুধুমাত্র ওনারের ফোনে দেখাবে। শেয়ার করা লিংকে কাস্টমার শুধু প্রোডাক্ট, Buy এবং স্ট্যাটাস দেখতে পাবে।',
+  setupTitle:'👑 Owner সেটআপ (প্রথমবার)',loginTitle:'🔐 Owner Settings Login',
+  lblSetShop:'দোকানের নাম',lblSetOwner:'ওনারের নাম (Owner Name)',phSetOwner:'আপনার নাম',
+  lblSetRec:'রিকভারি কোড / মোবাইল (পাসওয়ার্ড ভুলে গেলে কাজে লাগবে)',phSetRec:'যেমন: 9876543210 বা 1122',
+  lblOwnPin:'ওনার পাসওয়ার্ড / PIN (কমপক্ষে ৪ অক্ষর)',lblFpRec:'আপনার রিকভারি কোড বা দোকানের নাম দিন',phFpRec:'রিকভারি কোড / দোকানের নাম',
+  lblFpNew:'নতুন পাসওয়ার্ড / PIN সেট করুন',phFpNew:'নতুন পাসওয়ার্ড',
+  btnSaveOpen:'💾 সেভ করে Settings খুলুন',btnOpen:'🔓 Settings খুলুন',btnSetNew:'🔑 নতুন পাসওয়ার্ড সেট করুন',
+  forgotShow:'❓ পাসওয়ার্ড ভুলে গেছেন? (Forgot)',forgotHide:'← পাসওয়ার্ড দিয়ে লগইন করুন',ownBack:'← দোকানে ফিরে যান',
+  errPinShort:'কমপক্ষে ৪ অক্ষরের পাসওয়ার্ড দিন।',errRecMismatch:'রিকভারি কোড বা দোকানের নাম মেলেনি।',errWrongPin:'ভুল পাসওয়ার্ড! Forgot Password দিয়ে পরিবর্তন করুন।',
+  setTitle:'⚙️ Owner Settings',
+  miHero:'হিরো ব্যানার বদলান (Photo & Text)',miHeroSub:'উপরের ব্যানারের ছবি, টেক্সট ও রঙ পরিবর্তন করুন',
+  lblHTheme:'ব্যানারের গভীর রঙ বেছে নিন',lblHImg:'হিরো ব্যানারের ছবি বেছে নিন',pickHeroImg:'📷 ছবি সিলেক্ট করুন',clearHeroImg:'✕ ছবি সরান',
+  lblHEye:'উপরের ছোট লাইন (Eyebrow)',lblHTitle:'মূল বড় লেখা (Headline)',lblHSub:'নিচের বিবরণ (Subtitle)',
+  btnSaveHero:'💾 হিরো ব্যানার সেভ করুন',toastHero:'✅ হিরো ব্যানার আপডেট হয়েছে!',
+  miOwner:'ওনার নাম সেভ / পরিবর্তন',
+  lblEditShop:'দোকানের নাম',lblEditOwner:'ওনারের নাম (নতুন ওনারের নাম লিখে পরিবর্তন করুন)',btnSaveOwner:'💾 সেভ / ওনার পরিবর্তন',toastOwner:'✅ ওনার আপডেট হয়েছে: ',
+  miPass:'পাসওয়ার্ড পরিবর্তন / Forgot',miPassSub:'নতুন পাসওয়ার্ড বা রিকভারি কোড সেট করুন',
+  lblOldPass:'পুরনো পাসওয়ার্ড (বা রিকভারি কোড)',lblNewPass:'নতুন পাসওয়ার্ড',phNewPass:'কমপক্ষে ৪ অক্ষর',lblNewRec:'রিকভারি কোড / মোবাইল (ঐচ্ছিক)',phNewRec:'পাসওয়ার্ড ভুলে গেলে কাজে লাগবে',
+  btnSavePass:'🔑 পাসওয়ার্ড আপডেট করুন',errOldPass:'পুরনো পাসওয়ার্ড বা রিকভারি কোড ভুল।',toastPass:'✅ পাসওয়ার্ড সফলভাবে পরিবর্তন হয়েছে!',
+  miSecCode:'সিক্রেট সার্চ কোড পরিবর্তন করুন',miSecCodeSub:'সার্চ বার থেকে হিডেন সেটিংস খোলার নতুন কোড সেট করুন',lblOldSecCode:'বর্তমান সিক্রেট সার্চ কোড',phOldSecCode:'বর্তমান সিক্রেট কোড লিখুন',lblNewSecCode:'নতুন সিক্রেট সার্চ কোড',phNewSecCode:'কমপক্ষে ৪ অক্ষর',btnSaveSecCode:'🕵️ নতুন সিক্রেট কোড সেভ করুন',errOldSecCode:'বর্তমান সিক্রেট সার্চ কোড সঠিক নয়।',errNewSecCode:'নতুন সিক্রেট কোড কমপক্ষে ৪ অক্ষরের হতে হবে।',toastSecCode:'✅ নতুন সিক্রেট সার্চ কোড সেভ হয়েছে!',
+  miAddProd:'অ্যাড প্রোডাক্টস (Add Products)',miAddProdSub:'ছবি, দাম ও বিবরণসহ নতুন প্রোডাক্ট যোগ করুন',
+  miOrdPanel:'অর্ডার প্যানেল (Order Panel)',miOrdSub:'অর্ডার দেখুন ও Accept / Cancel করুন',
+  miLang:'ভাষা সেটিংস (Language)',miStats:'টোটাল বাই / অর্ডার / ক্যানসেল লিস্ট',
+  stBuy:'টোটাল বাই',stOrd:'টোটাল অর্ডার',stCan:'টোটাল ক্যানসেল',listHead:'কাস্টমার ও অর্ডার লিস্ট:',noStats:'লিস্টে এখনও কোনো অর্ডার নেই।',
+  stShortAcc:'Buy',stShortCan:'Cancel',stShortRev:'Review',
+  miCustView:'কাস্টমার প্রিভিউ দেখুন',miCustSub:'শুধু আপনি "View to Owner" বাটন দেখবেন, কাস্টমাররা নয়',
+  miCopyLink:'কাস্টমার শেয়ার লিংক কপি করুন',miCopySub:'কাস্টমারকে পাঠানোর লিংক — সেটিংস ও View to Owner লুকানো থাকবে',
+  miCopyOwn:'ওনার সিক্রেট লিংক কপি করুন (?owner=1)',miCopyOwnSub:'শুধুমাত্র নিজের ফোনে ওনার লগইন খোলার জন্য',
+  toastCopy:'✅ লিংক কপি হয়েছে: ',
+  previewLbl:'👁️ কাস্টমার প্রিভিউ',exitPreview:'← View to Owner',
+  ownSub:'হিডেন অ্যাডমিন কন্ট্রোল',backSet:'Settings',tabOrd:'অর্ডার',tabProd:'অ্যাড প্রোডাক্ট ও অফার',
+  inPanelTitle:'📥 কাস্টমার অর্ডার (Order Panel)',
+  etas:['১ দিনে ডেলিভারি','২ দিনে ডেলিভারি','আজ সন্ধ্যায় ডেলিভারি','৩–৪ দিনে ডেলিভারি'],
+  btnAcc:'✅ Accept অর্ডার',btnCan:'❌ Cancel / Reject',
+  offerEdit:'🔥 অফার ব্যানার বদলান',btnUpdateOffer:'💾 আপডেট করুন',toastOffer:'✅ অফার আপডেট হয়েছে!',
+  addProd:'➕ নতুন প্রোডাক্ট যোগ করুন',lblPImg:'প্রোডাক্টের ছবি বেছে নিন (ঐচ্ছিক)',pickImgBtn:'📷 গ্যালারি থেকে ছবি সিলেক্ট করুন',clearImgBtn:'✕ ছবি সরান',
+  lblPName:'ফোন / প্রোডাক্টের নাম *',lblPPrice:'দাম (₹) *',lblPTag:'অফার ট্যাগ',lblPDesc:'প্রোডাক্ট সম্পর্কে সংক্ষিপ্ত বিবরণ',
+  errProd:'দয়া করে প্রোডাক্টের নাম এবং সঠিক দাম লিখুন।',
+  btnAddProd:'💾 সেভ করুন (ওয়েবসাইটে দেখাবে)',toastProd:'✅ প্রোডাক্ট সেভ হয়েছে এবং ওয়েবসাইটে দেখাচ্ছে!',curProd:'📦 বর্তমান প্রোডাক্ট',
+  cmTitle:'☰ কাস্টমার মেনু',cmGreet:'👋 স্বাগতম, ',cmName:'আমার প্রোফাইল (নাম / নম্বর / ঠিকানা)',cmNameSub:'আপনার নাম, ফোন নম্বর ও ঠিকানা সেভ করুন',lblCmNameInp:'আপনার নাম',phCmName:'যেমন: সুজয় দাস',lblCmPhoneInp:'মোবাইল নম্বর (ঐচ্ছিক)',lblCmAddrInp:'ঠিকানা (ঐচ্ছিক)',phCmAddr:'বাড়ি নং, এলাকা / শহর',btnSaveCmName:'💾 প্রোফাইল সেভ করুন',toastCmName:'✅ আপনার প্রোফাইল সেভ হয়েছে!',
+  cmLang:'ভাষা বেছে নিন (Language)',cmLangSub:'বাংলা, हिंदी, English, தமிழ், 日本語 ও অন্যান্য ভাষা',
+  cmOrd:'মোট অর্ডার দেখুন',cmOrdSub:'আপনার মোট অর্ডারের সংখ্যা ও স্ট্যাটাস দেখুন',cmTotLbl:'মোট অর্ডার',cmAccLbl:'Accepted',cmRevLbl:'In Review',cmGoOrders:'📦 সব অর্ডার দেখুন',
+  cmSup:'কাস্টমার সাপোর্ট (Support)',cmSupSub:'ওনারের কাস্টমার সাপোর্ট নম্বর ও সাহায্য',supOwnerLbl:'ওনার কাস্টমার সাপোর্ট নম্বর:',supPending:'⏳ ওনারের সাথে কথা বলার পর কাস্টমার সাপোর্ট নম্বর এখানে আপডেট করা হবে।',lblEditSup:'কাস্টমার সাপোর্ট নম্বর'
+ },
+ ta:{
+  heroTitle:'நம்பகமான ஸ்மார்ட்போன் மற்றும் டெக் ஸ்டோர்',secTitle:'சிறந்த ஸ்மார்ட்போன்கள்',myOrders:'என் ஆர்டர்கள்',buyNow:'+ வாங்கவும்',
+  cmTitle:'☰ வாடிக்கையாளர் மெனு',cmGreet:'👋 வணக்கம், ',cmName:'உங்கள் பெயரைச் சேர்க்கவும்',cmNameSub:'ஆர்டர் செய்யும்போது பெயர் தானாக நிரப்பப்படும்',lblCmNameInp:'உங்கள் பெயர்',btnSaveCmName:'💾 பெயரைச் சேமி',toastCmName:'✅ பெயர் சேமிக்கப்பட்டது!',
+  cmLang:'மொழி (Language)',cmOrd:'மொத்த ஆர்டர்கள்',cmGoOrders:'📦 அனைத்து ஆர்டர்கள்',cmSup:'வாடிக்கையாளர் உதவி (Support)',supOwnerLbl:'உரிமையாளர் உதவி எண்:',supPending:'⏳ உரிமையாளரிடம் பேசிய பிறகு உதவி எண் புதுப்பிக்கப்படும்.'
+ },
+ ja:{
+  heroTitle:'信頼できるスマートフォン＆テックストア',secTitle:'注目のスマートフォン',myOrders:'注文履歴',buyNow:'+ 購入する',
+  cmTitle:'☰ メニュー',cmGreet:'👋 ようこそ、',cmName:'お名前を追加・変更',cmNameSub:'購入時に自動で入力されます',lblCmNameInp:'お名前',btnSaveCmName:'💾 保存する',toastCmName:'✅ お名前を保存しました！',
+  cmLang:'言語を選択 (Language)',cmOrd:'合計注文数',cmGoOrders:'📦 すべての注文を見る',cmSup:'カスタマーサポート',supOwnerLbl:'オーナーサポート番号:',supPending:'⏳ オーナー確認後にサポート番号が更新されます。'
+ },
+ mr:{heroTitle:'विश्वसनीय स्मार्टफोन आणि टेक स्टोअर',secTitle:'लोकप्रिय स्मार्टफोन्स',myOrders:'माझ्या ऑर्डर्स',buyNow:'+ खरेदी करा',cmTitle:'☰ ग्राहक मेनू',cmName:'तुमचे नाव जोडा / बदला',cmLang:'भाषा निवडा (Language)',cmOrd:'एकूण ऑर्डर्स',cmSup:'कस्टमर सपोर्ट'},
+ te:{heroTitle:'నమ్మకమైన స్మార్ట్‌ఫోన్ & టెక్ స్టోర్',secTitle:'ప్రత్యేక స్మార్ట్‌ఫోన్లు',myOrders:'నా ఆర్డర్లు',buyNow:'+ కొనుగోలు చేయండి',cmTitle:'☰ కస్టమర్ మెనూ',cmName:'మీ పేరు జోడించండి',cmLang:'భాష ఎంచుకోండి (Language)',cmOrd:'మొత్తం ఆర్డర్లు',cmSup:'కస్టమర్ సపోర్ట్'},
+ gu:{heroTitle:'વિશ્વસનીય સ્માર્ટફોન અને ટેક સ્ટોર',secTitle:'ખાસ સ્માર્ટફોન',myOrders:'મારા ઓર્ડર',buyNow:'+ ખરીદો',cmTitle:'☰ ગ્રાહક મેનુ',cmName:'તમારું નામ ઉમેરો',cmLang:'ભાષા પસંદ કરો (Language)',cmOrd:'કુલ ઓર્ડર',cmSup:'કસ્ટમર સપોર્ટ'},
+ kn:{heroTitle:'ನಂಬಿಕಸ್ತ ಸ್ಮಾರ್ಟ್‌ಫೋನ್ ಮತ್ತು ಟೆಕ್ ಸ್ಟೋರ್',secTitle:'ಪ್ರಮುಖ ಸ್ಮಾರ್ಟ್‌ಫೋನ್‌ಗಳು',myOrders:'ನನ್ನ ಆರ್ಡರ್‌ಗಳು',buyNow:'+ ಖರೀದಿಸಿ',cmTitle:'☰ ಗ್ರಾಹಕ ಮೆನು',cmName:'ನಿಮ್ಮ ಹೆಸರು ಸೇರಿಸಿ',cmLang:'ಭಾಷೆ ಆಯ್ಕೆಮಾಡಿ (Language)',cmOrd:'ಒಟ್ಟು ಆರ್ಡರ್‌ಗಳು',cmSup:'ಕಸ್ಟಮರ್ ಸಪೋರ್ಟ್'},
+ pa:{heroTitle:'ਭਰੋਸੇਮੰਦ ਸਮਾਰਟਫੋਨ ਅਤੇ ਟੈਕ ਸਟੋਰ',secTitle:'ਖਾਸ ਸਮਾਰਟਫੋਨ',myOrders:'ਮੇਰੇ ਆਰਡਰ',buyNow:'+ ਖਰੀਦੋ',cmTitle:'☰ ਗਾਹਕ ਮੀਨੂ',cmName:'ਆਪਣਾ ਨਾਮ ਜੋੜੋ',cmLang:'ਭਾਸ਼ਾ ਚੁਣੋ (Language)',cmOrd:'ਕੁੱਲ ਆਰਡਰ',cmSup:'ਕਸਟਮਰ ਸਪੋਰਟ'},
+ ml:{heroTitle:'വിശ്വസ്ത സ്മാർട്ട്ഫോൺ & ടെക് സ്റ്റോർ',secTitle:'പ്രത്യേക സ്മാർട്ട്ഫോണുകൾ',myOrders:'എന്റെ ഓർഡറുകൾ',buyNow:'+ വാങ്ങുക',cmTitle:'☰ കസ്റ്റമർ മെനു',cmName:'നിങ്ങളുടെ പേര് ചേർക്കുക',cmLang:'ഭാഷ തിരഞ്ഞെടുക്കുക (Language)',cmOrd:'ആകെ ഓർഡറുകൾ',cmSup:'കസ്റ്റമർ സപ്പോർട്ട്'},
+ or:{heroTitle:'ବିଶ୍ୱସ୍ତ ସ୍ମାର୍ଟଫୋନ୍ ଏବଂ ଟେକ୍ ଷ୍ଟୋର୍',secTitle:'ବିଶେଷ ସ୍ମାର୍ଟଫୋନ୍',myOrders:'ମୋ ଅର୍ଡର',buyNow:'+ କିଣନ୍ତୁ',cmTitle:'☰ ଗ୍ରାହକ ମେନୁ',cmName:'ଆପଣଙ୍କ ନାମ ଯୋଡନ୍ତୁ',cmLang:'ଭାଷା ବାଛନ୍ତୁ (Language)',cmOrd:'ମୋଟ ଅର୍ଡର',cmSup:'କଷ୍ଟମର ସପୋର୍ଟ'}
+};
+
+var defaultProds=[
+ {id:1,name:'Samsung Galaxy A35 5G (8GB/128GB)',price:24999,tag:'15% OFF + Free Cover',desc:'AMOLED 120Hz · 50MP OIS Camera · 1 Year Warranty',stars:[5,5],img:''},
+ {id:2,name:'Redmi Note 14 5G (8GB/256GB)',price:17499,tag:'Free Tempered Glass',desc:'108MP Camera · 5110mAh Battery · Fast Charger Included',stars:[5,4,5],img:''},
+ {id:3,name:'Realme Narzo 70x 5G (6GB/128GB)',price:11999,tag:'Special Deal',desc:'5G Smartphone · 45W SuperVOOC Charging',stars:[5],img:''}
+];
+
+var lang=ld('ps_lang','hi');
+var owner=ld('ps_owner',null);
+var shopCfg=ld('ps_cfg',{shop:'Mobile Hub',offer:'',supportPhone:''});
+var custProf=ld('ps_cust_profile',{name:ld('ps_cust_name',''),phone:'',addr:''});
+var heroCfg=ld('ps_hero',{theme:'blue',eye:'',title:'',sub:'',img:''});
+var prods=ld('ps_prods',defaultProds);
+var ords=ld('ps_ords',[]);
+var buyTarget=null;
+var pendingImg='';
+var pendingHeroImg=heroCfg.img||'';
+var q=window.location.search,h=window.location.hash;
+var isStrictCustomer=(q.indexOf('view=customer')!==-1||h==='#customer');
+var hasOwnerParam=(q.indexOf('owner=1')!==-1||h==='#owner');
+var isLocalPreview=(window.location.protocol==='file:'||window.location.protocol==='blob:'||window.location.hostname==='localhost'||window.location.hostname==='127.0.0.1'||!window.location.hostname);
+var secretUnlocked=ld('ps_secret_unlocked',false);
+var isOwnerDevice=Boolean(!isStrictCustomer&&(owner||hasOwnerParam||isLocalPreview||secretUnlocked));
+var isTempPreview=false;
+var unlocked=false;
+
+function T(){var b=I18N.en,c=I18N[lang]||I18N.hi,o={};for(var k in b)o[k]=b[k];for(var k in c)o[k]=c[k];return o}
+
+function applyGearVisibility(){
+ var showGear=isOwnerDevice&&!isTempPreview;
+ $('gearBtn').style.display=showGear?'grid':'none';
+ $('previewBar').classList.toggle('on',Boolean(isOwnerDevice&&isTempPreview));
+}
+
+function renderHero(){
+ var t=T();
+ var hs=$('heroSection');
+ hs.classList.toggle('green',heroCfg.theme==='green');
+ $('heroEyeDisp').textContent=heroCfg.eye||t.heroEye;
+ $('heroTitleDisp').textContent=heroCfg.title||t.heroTitle;
+ $('heroSubDisp').textContent=heroCfg.sub||t.heroSub;
+ var mb=$('heroMediaBox');mb.innerHTML='';
+ if(heroCfg.img){
+  var im=document.createElement('img');im.src=heroCfg.img;im.alt='Store Banner';mb.appendChild(im);
+ }else{
+  mb.innerHTML='<div class="hero-ph"><span class="big-ico">📱✨</span><strong>'+shopCfg.shop+'</strong><div style="font-size:12px;opacity:.8;margin-top:4px">Smartphones &amp; Accessories</div></div>';
+ }
+ document.querySelectorAll('[data-theme]').forEach(function(b){
+  b.classList.toggle('on',b.getAttribute('data-theme')===(heroCfg.theme||'blue'));
+ });
+ fitDesktop();
+}
+
+function applyLang(){
+ var t=T();
+ document.documentElement.lang=lang;
+ $('shopTag').textContent=t.shopTag;
+ $('tVerified').textContent=t.verified;
+ $('tMyOrders').textContent=t.myOrders;
+ $('tBackShop').textContent=t.backShop;
+ $('tOrdersHead').textContent=t.ordersHead;
+ $('tClose').textContent=t.close;
+ $('tSecEye').textContent=t.secEye;
+ $('tSecTitle').textContent=t.secTitle;
+ $('prodSearchInp').placeholder=t.phSearch;
+ $('prodFindBtn').textContent=t.btnFind;
+ $('prodBackHomeBtn').textContent=t.btnBackHome;
+ $('prodBottomHomeBtn').textContent=t.btnBackHome;
+
+ $('lblName').textContent=t.lblName;$('cName').placeholder=t.phName;
+ $('lblHome').textContent=t.lblHome;$('cHome').placeholder=t.phHome;
+ $('lblOther').textContent=t.lblOther;$('cOther').placeholder=t.phOther;
+ $('lblPin').textContent=t.lblPin;$('lblPhone').textContent=t.lblPhone;
+ $('placeOrdBtn').textContent=t.confirmBuy;$('cancelBuyBtn').textContent=t.cancelBuy;
+
+ $('tHiddenNoteLogin').textContent=t.hiddenNote;
+ $('tHiddenNoteMenu').textContent=t.hiddenNote;
+ $('lblSetShop').textContent=t.lblSetShop;
+ $('lblSetOwner').textContent=t.lblSetOwner;$('setOwner').placeholder=t.phSetOwner;
+ $('lblSetRec').textContent=t.lblSetRec;$('setRec').placeholder=t.phSetRec;
+ $('lblOwnPin').textContent=t.lblOwnPin;
+ $('lblFpRec').textContent=t.lblFpRec;$('fpRec').placeholder=t.phFpRec;
+ $('lblFpNew').textContent=t.lblFpNew;$('fpNewPin').placeholder=t.phFpNew;
+ $('ownBackBtn').textContent=t.ownBack;
+
+ $('tSetTitle').textContent=t.setTitle;
+ $('tMiHero').textContent=t.miHero;$('tMiHeroSub').textContent=t.miHeroSub;
+ $('lblHTheme').textContent=t.lblHTheme;$('lblHImg').textContent=t.lblHImg;
+ $('tPickHeroImg').textContent=t.pickHeroImg;$('hImgClearBtn').textContent=t.clearHeroImg;
+ $('lblHEye').textContent=t.lblHEye;$('lblHTitle').textContent=t.lblHTitle;$('lblHSub').textContent=t.lblHSub;
+ $('saveHeroBtn').textContent=t.btnSaveHero;
+
+ $('tMiOwner').textContent=t.miOwner;
+ $('lblEditShop').textContent=t.lblEditShop;
+ $('lblEditOwner').textContent=t.lblEditOwner;
+ $('saveOwnerBtn').textContent=t.btnSaveOwner;
+
+ $('tMiPass').textContent=t.miPass;$('tMiPassSub').textContent=t.miPassSub;
+ $('lblOldPass').textContent=t.lblOldPass;
+ $('lblNewPass').textContent=t.lblNewPass;$('newPass').placeholder=t.phNewPass;
+ $('lblNewRec').textContent=t.lblNewRec;$('newRec').placeholder=t.phNewRec;
+ $('savePassBtn').textContent=t.btnSavePass;
+ $('tMiSecCode').textContent=t.miSecCode;$('tMiSecCodeSub').textContent=t.miSecCodeSub;
+ $('lblOldSecCode').textContent=t.lblOldSecCode;$('oldSecCode').placeholder=t.phOldSecCode;
+ $('lblNewSecCode').textContent=t.lblNewSecCode;$('newSecCode').placeholder=t.phNewSecCode;
+ $('saveSecCodeBtn').textContent=t.btnSaveSecCode;
+
+ $('tMiAddProd').textContent=t.miAddProd;
+ $('tMiOrdPanel').textContent=t.miOrdPanel;
+ $('tMiLang').textContent=t.miLang;
+ 
+ $('tStBuy').textContent=t.stBuy;$('tStCan').textContent=t.stCan;
+ $('tListHead').textContent=t.listHead;
+ $('tMiCustView').textContent=t.miCustView;
+ $('tMiCopyLink').textContent=t.miCopyLink;
+ $('tMiCopyOwn').textContent=t.miCopyOwn;
+ $('tPreviewLbl').textContent=t.previewLbl;$('exitPreviewBtn').textContent=t.exitPreview;
+
+ $('ownSubInfo').textContent=t.ownSub;$('tBackSet').textContent=t.backSet;
+ $('tTabOrd').textContent=t.tabOrd;$('tTabProd').textContent=t.tabProd;
+ $('tInPanelTitle').textContent=t.inPanelTitle;
+ $('tOfferEditTitle').textContent=t.offerEdit;$('saveOfferBtn').textContent=t.btnUpdateOffer;
+ $('tAddProdTitle').textContent=t.addProd;
+ $('lblPImg').textContent=t.lblPImg;$('tPickImgBtn').textContent=t.pickImgBtn;$('pImgClearBtn').textContent=t.clearImgBtn;
+ $('lblPName').textContent=t.lblPName;$('lblPPrice').textContent=t.lblPPrice;
+ $('lblPTag').textContent=t.lblPTag;$('lblPDesc').textContent=t.lblPDesc;
+ $('addProdBtn').textContent=t.btnAddProd;$('tCurProdTitle').textContent=t.curProd;
+
+ $('tCmTitle').textContent=t.cmTitle;
+ $('tCmBack').textContent=t.backShop;
+ $('tCmName').textContent=t.cmName;$('tCmNameSub').textContent=t.cmNameSub;
+ $('lblCmNameInp').textContent=t.lblCmNameInp;$('custNameInp').placeholder=t.phCmName;$('lblCmPhoneInp').textContent=t.lblCmPhoneInp;$('lblCmAddrInp').textContent=t.lblCmAddrInp;$('custAddrInp').placeholder=t.phCmAddr;$('saveCustNameBtn').textContent=t.btnSaveCmName;
+ $('tCmLang').textContent=t.cmLang;$('tCmLangSub').textContent=t.cmLangSub;
+ $('tCmOrd').textContent=t.cmOrd;$('tCmOrdSub').textContent=t.cmOrdSub;
+ $('tCmTotLbl').textContent=t.cmTotLbl;$('tCmAccLbl').textContent=t.cmAccLbl;$('tCmRevLbl').textContent=t.cmRevLbl;$('cmGoOrdersBtn').textContent=t.cmGoOrders;
+ $('tCmSup').textContent=t.cmSup;$('tCmSupSub').textContent=t.cmSupSub;
+ $('lblEditSup').textContent=t.lblEditSup;
+ document.querySelectorAll('[data-lang]').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-lang')===lang)});
+ renderHero();
+ renderCustMenuInfo();
+}
+
+function showView(id){
+ ['vStore','vBuy','vOrders','vCustMenu','vOwnLogin','vSettings','vOwner'].forEach(function(v){$(v).classList.toggle('on',v===id)});
+ window.scrollTo(0,0);
+ fitDesktop();
+}
+
+function avgStar(arr){
+ if(!arr||!arr.length)return '⭐ 5.0';
+ var sum=0;arr.forEach(function(x){sum+=x});
+ return '⭐ '+(sum/arr.length).toFixed(1)+' ('+arr.length+')';
+}
+
+function renderStore(){
+ var t=T();
+ $('shopTitle').textContent=shopCfg.shop;
+ $('footShop').textContent=shopCfg.shop;
+ $('offerBanner').textContent=shopCfg.offer||t.defOffer;
+ $('ordCnt').textContent=ords.length;
+ var kw=($('prodSearchInp').value||'').trim().toLowerCase();
+ var list=prods.slice();
+ if(kw){
+  list.sort(function(a,b){
+   var an=(a.name||'').toLowerCase(),bn=(b.name||'').toLowerCase();
+   var ad=(a.desc||'').toLowerCase(),bd=(b.desc||'').toLowerCase();
+   var sa=an.indexOf(kw)===0?3:(an.indexOf(kw)!==-1?2:(ad.indexOf(kw)!==-1?1:0));
+   var sb=bn.indexOf(kw)===0?3:(bn.indexOf(kw)!==-1?2:(bd.indexOf(kw)!==-1?1:0));
+   return sb-sa;
+  });
+ }
+ var box=$('prodList');box.innerHTML='';
+ var anyMatch=!kw||list.some(function(p){
+  return (p.name||'').toLowerCase().indexOf(kw)!==-1||(p.desc||'').toLowerCase().indexOf(kw)!==-1;
+ });
+ if(!anyMatch){
+  var nf=document.createElement('div');nf.className='card';nf.style.gridColumn='1 / -1';nf.style.textAlign='center';
+  nf.textContent=t.noSearchHit;box.appendChild(nf);fitDesktop();return;
+ }
+ list.forEach(function(p){
+  var isHit=kw&&((p.name||'').toLowerCase().indexOf(kw)!==-1||(p.desc||'').toLowerCase().indexOf(kw)!==-1);
+  var d=document.createElement('div');d.className='prod'+(isHit?' top-hit':'');
+  var body=document.createElement('div');
+  if(p.img){
+   var im=document.createElement('img');im.className='prod-img';im.src=p.img;im.alt=p.name;
+   body.appendChild(im);
+  }else{
+   var ico=document.createElement('div');ico.className='prod-ico';ico.textContent='📱';
+   body.appendChild(ico);
+  }
+  var top=document.createElement('div');top.className='prod-top';
+  var h=document.createElement('h3');h.textContent=p.name;
+  var tg=document.createElement('span');tg.className='tag';tg.textContent=p.tag||'In Stock';
+  top.appendChild(h);top.appendChild(tg);
+  var pr=document.createElement('div');pr.className='price';pr.textContent='₹'+Number(p.price).toLocaleString('en-IN');
+  var ds=document.createElement('p');ds.className='desc';ds.textContent=p.desc||'';
+  body.appendChild(top);body.appendChild(pr);body.appendChild(ds);
+  var foot=document.createElement('div');
+  var st=document.createElement('div');st.className='stars';st.textContent=avgStar(p.stars);
+  var btn=document.createElement('button');btn.className='btn';btn.type='button';btn.textContent=t.buyNow;
+  btn.onclick=function(){openBuy(p)};
+  foot.appendChild(st);foot.appendChild(btn);
+  d.appendChild(body);d.appendChild(foot);
+  box.appendChild(d);
+ });
+ fitDesktop();
+}
+
+var DEFAULT_SECRET_CODE='Shakib xxxx789*""*-&₹)(?';
+var SECRET_CODE=ld('ps_secret_code',DEFAULT_SECRET_CODE);
+function normSec(s){
+ return String(s||'').trim()
+  .replace(/[\u201C\u201D\u201E\u2033]/g,'"')
+  .replace(/[\u2018\u2019\u2032]/g,"'")
+  .replace(/\s+/g,' ')
+  .toLowerCase();
+}
+function isSecretMatch(v){
+ return normSec(v)===normSec(SECRET_CODE);
+}
+function openOwnerViaSecret(){
+ $('prodSearchInp').value='';
+ secretUnlocked=true;
+ sv('ps_secret_unlocked',true);
+ isOwnerDevice=true;
+ isTempPreview=false;
+ applyGearVisibility();
+ goHomeTop();
+ var ut=$('unlockToast');
+ ut.textContent='🔓 Owner Settings Unlocked! ऊपर कॉर्नर में ⚙️ पर टैप करें';
+ ut.classList.add('on');
+ setTimeout(function(){ut.classList.remove('on')},4200);
+}
+$('prodSearchInp').oninput=$('prodSearchInp').onchange=function(){
+ if(isSecretMatch($('prodSearchInp').value)){openOwnerViaSecret();return;}
+ renderStore();
+};
+$('prodSearchInp').onkeydown=function(e){
+ if(e.key==='Enter'){
+  if(isSecretMatch($('prodSearchInp').value)){e.preventDefault();openOwnerViaSecret();}
+  else{$('prodFindBtn').click();}
+ }
+};
+function goHomeTop(){
+ if($('prodSearchInp').value){$('prodSearchInp').value='';renderStore();}
+ showView('vStore');
+ window.scrollTo(0,0);
+ document.documentElement.scrollTop=0;
+ document.body.scrollTop=0;
+ try{$('homeTopAnchor').scrollIntoView({block:'start'});}catch(e){}
+}
+$('prodFindBtn').onclick=function(){
+ if(isSecretMatch($('prodSearchInp').value)){openOwnerViaSecret();return;}
+ renderStore();
+ try{$('prodSecAnchor').scrollIntoView({block:'start'});}catch(e){}
+};
+$('prodBackHomeBtn').onclick=goHomeTop;
+$('prodBottomHomeBtn').onclick=goHomeTop;
+
+function openBuy(p){
+ buyTarget=p;
+ if(p.img){$('buyItemImg').src=p.img;$('buyItemImg').style.display='block'}
+ else{$('buyItemImg').style.display='none'}
+ $('buyItemTitle').textContent=p.name;
+ $('buyItemPrice').textContent='₹'+Number(p.price).toLocaleString('en-IN');
+ $('buyErr').classList.remove('on');
+ if(!$('cName').value&&custProf.name)$('cName').value=custProf.name;
+ if(!$('cPhone').value&&custProf.phone)$('cPhone').value=custProf.phone;
+ if(!$('cHome').value&&custProf.addr)$('cHome').value=custProf.addr;
+ showView('vBuy');
+}
+$('cancelBuyBtn').onclick=function(){showView('vStore')};
+
+$('placeOrdBtn').onclick=function(){
+ if(!buyTarget)return;
+ var t=T();
+ var nm=$('cName').value.trim(),hm=$('cHome').value.trim(),ot=$('cOther').value.trim();
+ var pin=$('cPin').value.replace(/\D/g,''),ph=$('cPhone').value.replace(/\D/g,'');
+ var err=$('buyErr');
+ if(!nm||!hm){err.textContent=t.errName;err.classList.add('on');fitDesktop();return}
+ if(pin.length!==6){err.textContent=t.errPin;err.classList.add('on');fitDesktop();return}
+ if(ph.length!==10){err.textContent=t.errPhone;err.classList.add('on');fitDesktop();return}
+ err.classList.remove('on');
+ ords.unshift({
+  id:Date.now(),prodId:buyTarget.id,prodName:buyTarget.name,price:buyTarget.price,
+  name:nm,home:hm,other:ot,pin:pin,phone:ph,
+  status:'review',eta:'',rating:0,ts:new Date().toLocaleString('en-IN',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}),dayIdx:(new Date().getDay()+1)%7
+ });
+ sv('ps_ords',ords);
+ $('cName').value='';$('cHome').value='';$('cOther').value='';$('cPin').value='';$('cPhone').value='';
+ renderStore();renderCustOrders();showView('vOrders');
+};
+
+function renderCustOrders(){
+ var t=T();
+ var box=$('custOrdList');box.innerHTML='';
+ if(!ords.length){box.innerHTML='<p class="desc">'+t.noOrders+'</p>';fitDesktop();return}
+ ords.forEach(function(o){
+  var d=document.createElement('div');d.className='ord';
+  var h=document.createElement('div');h.style.fontWeight='800';h.textContent=o.prodName+' · ₹'+Number(o.price).toLocaleString('en-IN');
+  var meta=document.createElement('div');meta.className='desc';meta.style.margin='4px 0 6px';
+  meta.textContent=o.name+' ('+o.phone+') · '+o.home+(o.other?', '+o.other:'')+' · PIN: '+o.pin;
+  var st=document.createElement('span');
+  if(o.status==='review'){st.className='st-pill st-rev';st.textContent=t.review}
+  else if(o.status==='accepted'){st.className='st-pill st-acc';st.textContent=t.accepted+(o.eta||t.etas[0])}
+  else{st.className='st-pill st-rej';st.textContent=t.cancelled}
+  d.appendChild(h);d.appendChild(meta);d.appendChild(st);
+
+  if(o.status==='accepted'||o.status==='review'){
+   var rr=document.createElement('div');rr.className='rate-row';
+   var lbl=document.createElement('span');lbl.style.fontSize='12px';lbl.style.fontWeight='700';
+   lbl.textContent=o.rating?t.ratedLbl:t.rateLbl;
+   rr.appendChild(lbl);
+   [1,2,3,4,5].forEach(function(n){
+    var sb=document.createElement('button');sb.type='button';
+    sb.className='star-btn'+(o.rating>=n?' on':'');
+    sb.textContent=o.rating>=n?'★':'☆';
+    sb.onclick=function(){
+     o.rating=n;sv('ps_ords',ords);
+     var pr=prods.find(function(x){return x.id===o.prodId});
+     if(pr){pr.stars=pr.stars||[];pr.stars.push(n);sv('ps_prods',prods)}
+     renderStore();renderCustOrders();
+    };
+    rr.appendChild(sb);
+   });
+   d.appendChild(rr);
+  }
+  box.appendChild(d);
+ });
+ fitDesktop();
+}
+
+$('navHomeBtn').onclick=goHomeTop;
+$('navProdBtn').onclick=$('heroShopBtn').onclick=function(){showView('vStore');$('prodSecAnchor').scrollIntoView({behavior:'smooth'})};
+$('navOrdBtn').onclick=$('heroOrdBtn').onclick=$('myOrdBtn').onclick=function(){renderCustOrders();showView('vOrders')};
+$('backStoreBtn').onclick=function(){showView('vStore')};
+
+var forgotMode=false;
+$('gearBtn').onclick=function(){
+ if(!isOwnerDevice)return;
+ if(owner&&unlocked){openSettingsMenu();return}
+ var t=T();
+ forgotMode=false;
+ $('ownErr').classList.remove('on');$('loginToast').classList.remove('on');
+ $('ownPin').value='';$('fpRec').value='';$('fpNewPin').value='';
+ $('loginPinBox').style.display='block';$('forgotBox').style.display='none';
+ if(!owner){
+  $('ownAuthTitle').textContent=t.setupTitle;
+  $('setupFields').style.display='block';
+  $('setShop').value=shopCfg.shop;
+  $('forgotToggleBtn').style.display='none';
+  $('ownLoginBtn').textContent=t.btnSaveOpen;
+ }else{
+  $('ownAuthTitle').textContent=t.loginTitle;
+  $('setupFields').style.display='none';
+  $('forgotToggleBtn').style.display='inline-block';
+  $('forgotToggleBtn').textContent=t.forgotShow;
+  $('ownLoginBtn').textContent=t.btnOpen;
+ }
+ showView('vOwnLogin');
+};
+$('ownBackBtn').onclick=function(){showView('vStore')};
+
+$('forgotToggleBtn').onclick=function(){
+ var t=T();
+ forgotMode=!forgotMode;
+ $('ownErr').classList.remove('on');
+ $('loginPinBox').style.display=forgotMode?'none':'block';
+ $('forgotBox').style.display=forgotMode?'block':'none';
+ $('ownLoginBtn').textContent=forgotMode?t.btnSetNew:t.btnOpen;
+ $('forgotToggleBtn').textContent=forgotMode?t.forgotHide:t.forgotShow;
+ fitDesktop();
+};
+
+$('ownLoginBtn').onclick=function(){
+ var t=T();
+ var err=$('ownErr');err.classList.remove('on');
+ if(!owner){
+  var sn=$('setShop').value.trim()||'Mobile Hub';
+  var on=$('setOwner').value.trim()||'Owner';
+  var rec=$('setRec').value.trim()||sn;
+  var pin=$('ownPin').value.trim();
+  if(pin.length<4){err.textContent=t.errPinShort;err.classList.add('on');fitDesktop();return}
+  owner={name:on,pin:pin,rec:rec};sv('ps_owner',owner);
+  shopCfg.shop=sn;shopCfg.supportPhone=$('editSupPhone').value.trim();sv('ps_cfg',shopCfg);renderCustMenuInfo();
+  isOwnerDevice=true;unlocked=true;applyGearVisibility();renderStore();openSettingsMenu();
+  return;
+ }
+ if(forgotMode){
+  var inp=$('fpRec').value.trim(),np=$('fpNewPin').value.trim();
+  if(inp.toLowerCase()!==(owner.rec||'').toLowerCase()&&inp.toLowerCase()!==shopCfg.shop.toLowerCase()){
+   err.textContent=t.errRecMismatch;err.classList.add('on');fitDesktop();return;
+  }
+  if(np.length<4){err.textContent=t.errPinShort;err.classList.add('on');fitDesktop();return}
+  owner.pin=np;sv('ps_owner',owner);
+  unlocked=true;openSettingsMenu();
+  return;
+ }
+ var p=$('ownPin').value.trim();
+ if(p!==owner.pin){err.textContent=t.errWrongPin;err.classList.add('on');fitDesktop();return}
+ unlocked=true;openSettingsMenu();
+};
+
+var analytics=ld('ps_analytics',{visits:0,days:[0,0,0,0,0,0,0]});
+analytics.visits=(analytics.visits||0)+1;
+var wd=(new Date().getDay()+1)%7;
+analytics.days=analytics.days||[0,0,0,0,0,0,0];
+analytics.days[wd]=(analytics.days[wd]||0)+1;
+sv('ps_analytics',analytics);
+
+function renderStatsList(){
+ var t=T();
+ var accOrds=ords.filter(function(o){return o.status==='accepted'});
+ var revOrds=ords.filter(function(o){return o.status==='review'});
+ var canOrds=ords.filter(function(o){return o.status==='rejected'});
+ var buyCnt=accOrds.length,revCnt=revOrds.length,canCnt=canOrds.length,totCnt=ords.length;
+ var revAmt=0;accOrds.forEach(function(o){revAmt+=Number(o.price)||0});
+ var uniqUsers={};
+ if(custProf&&custProf.name)uniqUsers[custProf.name.toLowerCase()]=1;
+ if(custProf&&custProf.phone)uniqUsers[custProf.phone]=1;
+ ords.forEach(function(o){if(o.phone)uniqUsers[o.phone]=1;else if(o.name)uniqUsers[o.name.toLowerCase()]=1});
+ var userCnt=Object.keys(uniqUsers).length;
+
+ $('admOwnerName').textContent=owner?owner.name:'Owner';
+ $('kpiRev').textContent='₹'+revAmt.toLocaleString('en-IN');
+ $('kpiRevSub').textContent=buyCnt+' Accepted Orders';
+ $('kpiRevPill').textContent='₹'+revAmt.toLocaleString('en-IN')+' Earned';
+ $('kpiVis').textContent=analytics.visits;
+ $('kpiVisSub').textContent='Active Now: 1';
+ $('kpiVisPill').textContent='Live Browser';
+ $('kpiBuy').textContent=buyCnt;
+ $('kpiBuySub').textContent=totCnt+' Total Orders';
+ $('kpiBuyPill').textContent=(totCnt?Math.round(buyCnt*100/totCnt):0)+'% Accepted';
+ $('kpiUsers').textContent=userCnt;
+ $('kpiUsersSub').textContent=(custProf&&custProf.name?'1 Profile + ':'')+totCnt+' Orders';
+ $('kpiUsersPill').textContent=userCnt+' Users';
+
+ $('stBuy').textContent=buyCnt;
+ $('stOrd').textContent=revCnt+canCnt;
+ $('stCan').textContent=canCnt;
+ $('dnTotalTxt').textContent=totCnt;
+ $('curStatsSub').textContent=t.stShortAcc+': '+buyCnt+' · '+t.stShortCan+': '+canCnt;
+
+ var circ=113;
+ var accPct=totCnt?(buyCnt/totCnt):0;
+ var revPct=totCnt?((revCnt+canCnt)/totCnt):0;
+ $('ringAccArc').setAttribute('stroke-dashoffset',String(Math.round(circ*(1-accPct))));
+ $('ringRevArc').setAttribute('stroke-dashoffset',String(Math.round(circ*(1-revPct))));
+
+ var dnC=339;
+ var dAcc=totCnt?(dnC*buyCnt/totCnt):113;
+ var dRev=totCnt?(dnC*revCnt/totCnt):113;
+ var dCan=totCnt?(dnC*canCnt/totCnt):113;
+ $('dnAcc').setAttribute('stroke-dasharray',dAcc.toFixed(1)+' '+dnC);
+ $('dnRev').setAttribute('stroke-dasharray',dRev.toFixed(1)+' '+dnC);
+ $('dnRev').setAttribute('stroke-dashoffset',(-dAcc).toFixed(1));
+ $('dnCan').setAttribute('stroke-dasharray',dCan.toFixed(1)+' '+dnC);
+ $('dnCan').setAttribute('stroke-dashoffset',(-(dAcc+dRev)).toFixed(1));
+
+ var dayNames=['sat','sun','mon','tue','wed','thu','fri'];
+ var dayOrds=[0,0,0,0,0,0,0];
+ ords.forEach(function(o){
+  var d=(typeof o.dayIdx==='number'&&o.dayIdx>=0&&o.dayIdx<7)?o.dayIdx:wd;
+  dayOrds[d]++;
+ });
+ var maxV=Math.max.apply(null,analytics.days.concat(dayOrds).concat([1]));
+ var bc=$('admBarChart');bc.innerHTML='';
+ dayNames.forEach(function(dn,idx){
+  var vCnt=analytics.days[idx]||0,oCnt=dayOrds[idx]||0;
+  var col=document.createElement('div');col.className='bar-day';
+  col.title=dn.toUpperCase()+': '+vCnt+' visits, '+oCnt+' orders';
+  var cnt=document.createElement('div');cnt.style.fontSize='9.5px';cnt.style.fontWeight='700';cnt.style.color='var(--muted)';
+  cnt.textContent=vCnt+'/'+oCnt;
+  var pair=document.createElement('div');pair.className='bar-pair';
+  var bv=document.createElement('div');bv.className='bar-v';
+  bv.style.height=(vCnt?Math.max(12,Math.round(vCnt/maxV*92)):4)+'px';
+  var bs=document.createElement('div');bs.className='bar-s';
+  bs.style.height=(oCnt?Math.max(12,Math.round(oCnt/maxV*92)):4)+'px';
+  pair.appendChild(bv);pair.appendChild(bs);
+  var lb=document.createElement('div');lb.className='bar-lbl';lb.textContent=dn;
+  col.appendChild(cnt);col.appendChild(pair);col.appendChild(lb);bc.appendChild(col);
+ });
+
+ var ml=$('statsMiniList');ml.innerHTML='';
+ if(!ords.length){ml.innerHTML='<div class="desc">'+t.noStats+'</div>';fitDesktop();return}
+ var bgCols=['#0f3cf0','#7c3aed','#f43f5e','#f59e0b','#10b981'];
+ ords.slice(0,6).forEach(function(o,idx){
+  var row=document.createElement('div');row.className='sale-row';
+  var sl=document.createElement('div');sl.className='sale-l';
+  var ic=document.createElement('div');ic.className='sale-ico';ic.style.background=bgCols[idx%bgCols.length];
+  ic.textContent=(o.name||'U').charAt(0).toUpperCase();
+  var inf=document.createElement('div');
+  inf.innerHTML='<div class="sale-name"></div><div class="sale-sub"></div>';
+  inf.querySelector('.sale-name').textContent=o.name+' ('+o.phone+')';
+  inf.querySelector('.sale-sub').textContent=o.prodName;
+  sl.appendChild(ic);sl.appendChild(inf);
+  var right=document.createElement('div');right.style.textAlign='right';
+  var pr=document.createElement('div');pr.style.fontSize='12.5px';pr.style.fontWeight='800';
+  pr.textContent='₹'+Number(o.price).toLocaleString('en-IN');
+  var st=document.createElement('span');
+  st.className='st-pill '+(o.status==='accepted'?'st-acc':(o.status==='rejected'?'st-rej':'st-rev'));
+  st.textContent=o.status==='accepted'?t.stShortAcc:(o.status==='rejected'?t.stShortCan:t.stShortRev);
+  right.appendChild(pr);right.appendChild(st);
+  row.appendChild(sl);row.appendChild(right);ml.appendChild(row);
+ });
+ fitDesktop();
+}
+
+function openSettingsMenu(){
+ $('curOwnerSub').textContent='Owner: '+(owner?owner.name:'-')+' ('+shopCfg.shop+')';
+ $('editShopName').value=shopCfg.shop;
+ $('editOwnerName').value=owner?owner.name:'';
+ $('editSupPhone').value=shopCfg.supportPhone||'';
+ $('newRec').value=owner?(owner.rec||''):'';
+ $('editHeroEye').value=heroCfg.eye||T().heroEye;
+ $('editHeroTitle').value=heroCfg.title||T().heroTitle;
+ $('editHeroSub').value=heroCfg.sub||T().heroSub;
+ pendingHeroImg=heroCfg.img||'';
+ if(pendingHeroImg){$('hImgPrev').src=pendingHeroImg;$('hImgWrap').classList.add('on')}
+ else{$('hImgWrap').classList.remove('on')}
+ renderStatsList();
+ showView('vSettings');
+}
+
+$('setCloseBtn').onclick=function(){showView('vStore')};
+
+function switchAdmPane(paneId){
+ document.querySelectorAll('.adm-pane').forEach(function(p){p.classList.toggle('on',p.id===paneId)});
+ document.querySelectorAll('[data-adm]').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-adm')===paneId)});
+ if(paneId==='paneDash')renderStatsList();
+ fitDesktop();
+}
+document.querySelectorAll('[data-adm]').forEach(function(b){
+ b.onclick=function(){
+  $('passErr').classList.remove('on');$('secCodeErr').classList.remove('on');
+  switchAdmPane(b.getAttribute('data-adm'));
+ };
+});
+$('saveSecCodeBtn').onclick=function(){
+ var t=T(),err=$('secCodeErr');err.classList.remove('on');
+ var oc=$('oldSecCode').value.trim(),nc=$('newSecCode').value.trim();
+ if(!isSecretMatch(oc)){err.textContent=t.errOldSecCode;err.classList.add('on');fitDesktop();return}
+ if(nc.length<4){err.textContent=t.errNewSecCode;err.classList.add('on');fitDesktop();return}
+ SECRET_CODE=nc;sv('ps_secret_code',nc);
+ $('oldSecCode').value='';$('newSecCode').value='';
+ $('secCodeToast').textContent=t.toastSecCode;$('secCodeToast').classList.add('on');fitDesktop();
+ setTimeout(function(){$('secCodeToast').classList.remove('on');fitDesktop()},2500);
+};
+
+
+function resizeImg(file,maxDim,cb){
+ var reader=new FileReader();
+ reader.onload=function(ev){
+  var img=new Image();
+  img.onload=function(){
+   var w=img.width,h=img.height;
+   if(w>maxDim||h>maxDim){
+    if(w>h){h=Math.round(h*maxDim/w);w=maxDim}else{w=Math.round(w*maxDim/h);h=maxDim}
+   }
+   var cv=document.createElement('canvas');cv.width=w;cv.height=h;
+   cv.getContext('2d').drawImage(img,0,0,w,h);
+   cb(cv.toDataURL('image/jpeg',0.82));
+  };
+  img.src=ev.target.result;
+ };
+ reader.readAsDataURL(file);
+}
+
+$('hImgFile').onchange=function(e){
+ var f=e.target.files&&e.target.files[0];if(!f)return;
+ resizeImg(f,700,function(dataUrl){
+  pendingHeroImg=dataUrl;$('hImgPrev').src=dataUrl;$('hImgWrap').classList.add('on');fitDesktop();
+ });
+};
+$('hImgClearBtn').onclick=function(){pendingHeroImg='';$('hImgFile').value='';$('hImgWrap').classList.remove('on');fitDesktop()};
+
+document.querySelectorAll('[data-theme]').forEach(function(b){
+ b.onclick=function(){
+  heroCfg.theme=b.getAttribute('data-theme');sv('ps_hero',heroCfg);renderHero();
+ };
+});
+
+$('saveHeroBtn').onclick=function(){
+ heroCfg.eye=$('editHeroEye').value.trim();
+ heroCfg.title=$('editHeroTitle').value.trim();
+ heroCfg.sub=$('editHeroSub').value.trim();
+ heroCfg.img=pendingHeroImg;
+ sv('ps_hero',heroCfg);
+ renderHero();
+ $('heroToast').textContent=T().toastHero;$('heroToast').classList.add('on');fitDesktop();
+ setTimeout(function(){$('heroToast').classList.remove('on');fitDesktop()},2200);
+};
+
+$('saveOwnerBtn').onclick=function(){
+ var t=T();
+ var sn=$('editShopName').value.trim()||shopCfg.shop;
+ var on=$('editOwnerName').value.trim();
+ if(!on)return;
+ owner.name=on;sv('ps_owner',owner);
+ shopCfg.shop=sn;sv('ps_cfg',shopCfg);
+ renderStore();renderHero();
+ $('curOwnerSub').textContent='Owner: '+owner.name+' ('+shopCfg.shop+')';
+ $('ownerToast').textContent=t.toastOwner+owner.name;
+ $('ownerToast').classList.add('on');fitDesktop();
+ setTimeout(function(){$('ownerToast').classList.remove('on');fitDesktop()},2200);
+};
+
+$('savePassBtn').onclick=function(){
+ var t=T();
+ var op=$('oldPass').value.trim(),np=$('newPass').value.trim(),nr=$('newRec').value.trim();
+ var err=$('passErr');err.classList.remove('on');
+ if(op!==owner.pin&&op.toLowerCase()!==(owner.rec||'').toLowerCase()){
+  err.textContent=t.errOldPass;err.classList.add('on');fitDesktop();return;
+ }
+ if(np.length<4){err.textContent=t.errPinShort;err.classList.add('on');fitDesktop();return}
+ owner.pin=np;if(nr)owner.rec=nr;
+ sv('ps_owner',owner);
+ $('oldPass').value='';$('newPass').value='';
+ $('passToast').textContent=t.toastPass;
+ $('passToast').classList.add('on');fitDesktop();
+ setTimeout(function(){$('passToast').classList.remove('on');fitDesktop()},2200);
+};
+
+document.querySelectorAll('[data-lang]').forEach(function(b){
+ b.onclick=function(){
+  lang=b.getAttribute('data-lang');sv('ps_lang',lang);
+  applyLang();renderStore();renderCustOrders();renderOwnerOrders();renderStatsList();
+ };
+});
+
+function switchOwnerTab(tab){
+ if(tab==='prods'){
+  $('ot2').classList.add('on');$('ot1').classList.remove('on');
+  $('ownProdsPane').style.display='block';$('ownOrdersPane').style.display='none';
+ }else{
+  $('ot1').classList.add('on');$('ot2').classList.remove('on');
+  $('ownOrdersPane').style.display='block';$('ownProdsPane').style.display='none';
+ }
+ fitDesktop();
+}
+
+$('miAddProd').onclick=function(){enterOwnerPanel('prods')};
+$('miOrdPanel').onclick=function(){enterOwnerPanel('orders')};
+$('miCustView').onclick=function(){
+ isTempPreview=true;
+ applyGearVisibility();
+ showView('vStore');
+};
+$('exitPreviewBtn').onclick=function(){
+ isTempPreview=false;
+ applyGearVisibility();
+ openSettingsMenu();
+};
+
+function copyAndNotify(url){
+ if(navigator.clipboard&&navigator.clipboard.writeText){
+  navigator.clipboard.writeText(url).catch(function(){});
+ }
+ $('copyToast').textContent=T().toastCopy+url;
+ $('copyToast').classList.add('on');fitDesktop();
+ setTimeout(function(){$('copyToast').classList.remove('on');fitDesktop()},3200);
+}
+$('miCopyLink').onclick=function(){
+ var base=window.location.href.split('?')[0].split('#')[0];
+ copyAndNotify(base);
+};
+$('miCopyOwnLink').onclick=function(){
+ var base=window.location.href.split('?')[0].split('#')[0]+'?owner=1';
+ copyAndNotify(base);
+};
+
+function enterOwnerPanel(tab){
+ $('ownHello').textContent='👑 '+(owner?owner.name:'Owner')+' — '+(tab==='prods'?T().tabProd:'Order Panel');
+ $('editOffer').value=shopCfg.offer||T().defOffer;
+ switchOwnerTab(tab||'orders');
+ renderOwnerOrders();renderOwnerProds();showView('vOwner');
+}
+$('ownBackSetBtn').onclick=function(){openSettingsMenu()};
+
+$('ot1').onclick=function(){switchOwnerTab('orders')};
+$('ot2').onclick=function(){switchOwnerTab('prods')};
+
+function renderOwnerOrders(){
+ var t=T();
+ var revCnt=ords.filter(function(o){return o.status==='review'}).length;
+ $('newOrdBadge').textContent=revCnt;
+ var box=$('ownOrdList');box.innerHTML='';
+ if(!ords.length){box.innerHTML='<p class="desc">'+t.noCustOrders+'</p>';fitDesktop();return}
+ ords.forEach(function(o){
+  var d=document.createElement('div');d.className='ord';
+  var title=document.createElement('div');title.style.fontWeight='800';title.textContent='🛍️ '+o.prodName+' (₹'+Number(o.price).toLocaleString('en-IN')+')';
+  var c=document.createElement('div');c.style.fontSize='13px';c.style.margin='4px 0';
+  c.textContent='👤 '+o.name+' · 📞 '+o.phone+' · 🕒 '+o.ts;
+  var addr=document.createElement('div');addr.className='desc';addr.style.marginBottom='8px';
+  addr.textContent='🏠 '+o.home+(o.other?' | '+o.other:'')+' · PIN: '+o.pin;
+  d.appendChild(title);d.appendChild(c);d.appendChild(addr);
+
+  if(o.status==='review'){
+   var sel=document.createElement('select');
+   t.etas.forEach(function(op){
+    var opt=document.createElement('option');opt.value=op;opt.textContent=op;sel.appendChild(opt);
+   });
+   var r=document.createElement('div');r.className='row2';
+   var acc=document.createElement('button');acc.className='btn ok';acc.type='button';acc.textContent=t.btnAcc;
+   acc.onclick=function(){o.status='accepted';o.eta=sel.value;sv('ps_ords',ords);renderOwnerOrders();renderCustOrders();renderStatsList()};
+   var rej=document.createElement('button');rej.className='btn bad';rej.type='button';rej.textContent=t.btnCan;
+   rej.onclick=function(){o.status='rejected';sv('ps_ords',ords);renderOwnerOrders();renderCustOrders();renderStatsList()};
+   r.appendChild(acc);r.appendChild(rej);
+   d.appendChild(sel);d.appendChild(r);
+  }else{
+   var st=document.createElement('span');
+   st.className='st-pill '+(o.status==='accepted'?'st-acc':'st-rej');
+   st.textContent=o.status==='accepted'?(t.accepted+o.eta):t.cancelled;
+   d.appendChild(st);
+  }
+  box.appendChild(d);
+ });
+ fitDesktop();
+}
+
+$('saveOfferBtn').onclick=function(){
+ shopCfg.offer=$('editOffer').value.trim()||T().defOffer;sv('ps_cfg',shopCfg);renderStore();
+ $('offerToast').textContent=T().toastOffer;$('offerToast').classList.add('on');fitDesktop();
+ setTimeout(function(){$('offerToast').classList.remove('on');fitDesktop()},2200);
+};
+
+$('pImgFile').onchange=function(e){
+ var f=e.target.files&&e.target.files[0];if(!f)return;
+ resizeImg(f,500,function(dataUrl){
+  pendingImg=dataUrl;$('pImgPrev').src=dataUrl;$('pImgWrap').classList.add('on');fitDesktop();
+ });
+};
+$('pImgClearBtn').onclick=function(){pendingImg='';$('pImgFile').value='';$('pImgWrap').classList.remove('on');fitDesktop()};
+
+$('addProdBtn').onclick=function(){
+ var t=T(),err=$('prodErr');err.classList.remove('on');
+ var nm=$('pName').value.trim(),pr=parseFloat($('pPrice').value),tg=$('pTag').value.trim()||'New',ds=$('pDesc').value.trim();
+ if(!nm||!pr||pr<=0){err.textContent=t.errProd;err.classList.add('on');fitDesktop();return}
+ prods.unshift({id:Date.now(),name:nm,price:pr,tag:tg,desc:ds,stars:[5],img:pendingImg});
+ sv('ps_prods',prods);
+ $('pName').value='';$('pPrice').value='';$('pTag').value='';$('pDesc').value='';
+ pendingImg='';$('pImgFile').value='';$('pImgWrap').classList.remove('on');
+ renderStore();renderOwnerProds();
+ $('prodToast').textContent=t.toastProd;$('prodToast').classList.add('on');fitDesktop();
+ setTimeout(function(){$('prodToast').classList.remove('on');fitDesktop()},2600);
+};
+
+function renderOwnerProds(){
+ var box=$('ownProdList');box.innerHTML='';
+ prods.forEach(function(p){
+  var d=document.createElement('div');d.className='ord';
+  d.style.display='flex';d.style.justifyContent='space-between';d.style.alignItems='center';d.style.gap='8px';
+  var left=document.createElement('div');
+  left.style.display='flex';left.style.alignItems='center';left.style.gap='8px';
+  if(p.img){
+   var th=document.createElement('img');th.className='thumb';th.src=p.img;th.alt='';
+   left.appendChild(th);
+  }
+  var info=document.createElement('div');
+  info.innerHTML='<strong></strong><div class="desc"></div>';
+  info.querySelector('strong').textContent=p.name;
+  info.querySelector('.desc').textContent='₹'+Number(p.price).toLocaleString('en-IN')+' · '+p.tag;
+  left.appendChild(info);
+  var del=document.createElement('button');del.className='hdr-btn';del.type='button';del.style.color='#b91c1c';del.textContent='🗑️';
+  del.onclick=function(){prods=prods.filter(function(x){return x.id!==p.id});sv('ps_prods',prods);renderStore();renderOwnerProds()};
+  d.appendChild(left);d.appendChild(del);box.appendChild(d);
+ });
+ fitDesktop();
+}
+
+function renderCustMenuInfo(){
+ var t=T();
+ var gr='';
+ if(custProf.name)gr=t.cmGreet+custProf.name+(custProf.phone?' ('+custProf.phone+')':'');
+ else if(custProf.phone)gr='📞 '+custProf.phone;
+ $('cmGreeting').textContent=gr;
+ $('custNameInp').value=custProf.name||'';
+ $('custPhoneInp').value=custProf.phone||'';
+ $('custAddrInp').value=custProf.addr||'';
+ $('cmTotOrd').textContent=ords.length;
+ $('cmAccOrd').textContent=ords.filter(function(o){return o.status==='accepted'}).length;
+ $('cmRevOrd').textContent=ords.filter(function(o){return o.status==='review'}).length;
+ var supBox=$('cmSupInfo');supBox.innerHTML='';
+ var sp=(shopCfg.supportPhone||'').trim();
+ if(sp){
+  var lb=document.createElement('div');lb.textContent=t.supOwnerLbl;
+  var lk=document.createElement('a');lk.href='tel:'+sp.replace(/[^0-9+]/g,'');lk.textContent='📞 '+sp;
+  lk.style.display='inline-block';lk.style.marginTop='6px';lk.style.fontSize='16px';lk.style.color='var(--brand)';lk.style.textDecoration='none';
+  supBox.appendChild(lb);supBox.appendChild(lk);
+ }else{
+  supBox.textContent=t.supPending;
+ }
+}
+function toggleCmSub(boxId){
+ ['cmBoxName','cmBoxLang','cmBoxOrd','cmBoxSup'].forEach(function(id){
+  if(id===boxId)$(id).classList.toggle('on');
+  else $(id).classList.remove('on');
+ });
+ fitDesktop();
+}
+$('custMenuBtn').onclick=function(){renderCustMenuInfo();showView('vCustMenu')};
+$('cmBackBtn').onclick=function(){showView('vStore')};
+$('cmNameBtn').onclick=function(){toggleCmSub('cmBoxName')};
+$('cmLangBtn').onclick=function(){toggleCmSub('cmBoxLang')};
+$('cmOrdBtn').onclick=function(){renderCustMenuInfo();toggleCmSub('cmBoxOrd')};
+$('cmSupBtn').onclick=function(){renderCustMenuInfo();toggleCmSub('cmBoxSup')};
+$('cmGoOrdersBtn').onclick=function(){renderCustOrders();showView('vOrders')};
+$('saveCustNameBtn').onclick=function(){
+ custProf={
+  name:$('custNameInp').value.trim(),
+  phone:$('custPhoneInp').value.trim(),
+  addr:$('custAddrInp').value.trim()
+ };
+ sv('ps_cust_profile',custProf);
+ sv('ps_cust_name',custProf.name);
+ renderCustMenuInfo();
+ $('custNameToast').textContent=T().toastCmName;$('custNameToast').classList.add('on');fitDesktop();
+ setTimeout(function(){$('custNameToast').classList.remove('on');fitDesktop()},2200);
+};
+
+applyGearVisibility();
+applyLang();
+renderStore();
+fitDesktop();
+})();
+</script>
+</body>
+</html>
