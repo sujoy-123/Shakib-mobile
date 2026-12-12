@@ -943,8 +943,7 @@ var q=window.location.search,h=window.location.hash;
 var isStrictCustomer=(q.indexOf('view=customer')!==-1||h==='#customer');
 var hasOwnerParam=(q.indexOf('owner=1')!==-1||h==='#owner');
 var isLocalPreview=(window.location.protocol==='file:'||window.location.protocol==='blob:'||window.location.hostname==='localhost'||window.location.hostname==='127.0.0.1'||!window.location.hostname);
-var secretUnlocked=ld('ps_secret_unlocked',false);
-var isOwnerDevice=Boolean(!isStrictCustomer&&(owner||hasOwnerParam||isLocalPreview||secretUnlocked));
+var isOwnerDevice=Boolean(!isStrictCustomer&&hasOwnerParam);
 var isTempPreview=false;
 var unlocked=false;
 
@@ -1144,8 +1143,6 @@ function isSecretMatch(v){
 }
 function openOwnerViaSecret(){
  $('prodSearchInp').value='';
- secretUnlocked=true;
- sv('ps_secret_unlocked',true);
  isOwnerDevice=true;
  isTempPreview=false;
  applyGearVisibility();
